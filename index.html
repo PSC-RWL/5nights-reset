@@ -4,27 +4,62 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>5 NIGHTS RESET</title>
+
+<!-- ===== PostHog (計測) ===== -->
+<script>
+  // ▼▼▼ PostHog Project API Key をここに貼り付け（空のままなら計測はスキップされます）▼▼▼
+  var POSTHOG_KEY = 'phc_nBYwqa9uSrMd3GfkMAfbPyXGaPEnandBREekUuPiuura';
+  // ▲▲▲ 例: 'phc_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx' ▲▲▲
+
+  // PostHog 公式スニペット（stub）。init はキーがある時だけ実行する。
+  !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+  try {
+    if (POSTHOG_KEY) {
+      posthog.init(POSTHOG_KEY, { api_host: 'https://us.i.posthog.com' });
+    }
+  } catch (e) { /* 計測失敗はアプリ本体に影響させない */ }
+
+  // 計測ヘルパー：キー未設定・未ロード・例外いずれもアプリを止めない
+  function phCapture(event, props) {
+    try {
+      if (!POSTHOG_KEY || typeof posthog === 'undefined' || !posthog.capture) return;
+      posthog.capture(event, props || {});
+    } catch (e) { /* no-op */ }
+  }
+  // brain_type を localStorage から読み取り（計測は読み取りのみ・既存キーは変更しない）
+  function phBrainType() {
+    try { return localStorage.getItem('brainType') || null; } catch (e) { return null; }
+  }
+  // day_start はページ表示ごとに各Day1回だけ発火させるためのガード
+  var phDayStarted = {};
+  // CTAクリック計測 → 既存の遷移先URLはそのまま維持（URLは変更しない）
+  function phCtaNav(target, url) {
+    phCapture('cta_click', { target: target });
+    if (url) { location.href = url; }
+  }
+</script>
+
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;600;700&family=Cormorant+Garamond:wght@300;400;500;600&display=swap');
 
 :root {
-  --bg-deep: #0a0e1a;
-  --bg-card: #111827;
-  --bg-card-hover: #1a2236;
-  --surface: #1e293b;
-  --surface-light: #273349;
+  --bg-deep: #0b1020;
+  --bg-card: #151d31;
+  --bg-card-hover: #1e2740;
+  --surface: #242e49;
+  --surface-light: #2f3b56;
   --accent-moon: #f0c760;
   --accent-gold: #d4a843;
-  --accent-blue: #6ba3d6;
-  --accent-purple: #a78bfa;
-  --text-primary: #e8eaf0;
-  --text-secondary: #94a3b8;
-  --text-muted: #64748b;
-  --border: rgba(255,255,255,0.08);
+  --accent-blue: #7fb0de;
+  --accent-purple: #b199fb;
+  --text-primary: #eef1f8;
+  --text-secondary: #b3bcd4;
+  --text-muted: #8b96b1;
+  --border: rgba(255,255,255,0.10);
   --glow-moon: rgba(240,199,96,0.15);
   --glow-blue: rgba(107,163,214,0.12);
-  --danger: #ef6b6b;
-  --success: #4ade80;
+  --danger: #f47b7b;
+  --success: #5fd3ab;
   --font-display: 'Cormorant Garamond', serif;
   --font-body: 'Noto Sans JP', sans-serif;
   --radius: 16px;
@@ -40,8 +75,8 @@ body {
   color: var(--text-primary);
   min-height: 100dvh;
   overflow-x: hidden;
-  line-height: 1.7;
-  font-weight: 300;
+  line-height: 1.75;
+  font-weight: 400;
 }
 
 /* ===== Stars Background ===== */
@@ -933,6 +968,24 @@ input[type="range"]::-moz-range-thumb {
   padding-top: 10px;
   border-top: 1px solid var(--border);
 }
+.exec-follow {
+  font-size: 0.95rem;
+  color: var(--text-primary);
+  font-weight: 600;
+  line-height: 1.75;
+  margin-top: 4px;
+  margin-bottom: 22px;
+  padding: 16px 18px 16px 16px;
+  background: rgba(240,199,96,0.10);
+  border: 1px solid rgba(240,199,96,0.30);
+  border-left: 4px solid var(--accent-moon);
+  border-radius: var(--radius-sm);
+}
+.exec-follow::before {
+  content: "✓ ";
+  color: var(--accent-moon);
+  font-weight: 700;
+}
 .lgt-note {
   background: rgba(107,163,214,0.06);
   border: 1px solid rgba(107,163,214,0.12);
@@ -1525,6 +1578,7 @@ input[type="range"]::-moz-range-thumb {
   <div class="spacer-l"></div>
   <div class="section-label text-center">DIAGNOSIS RESULT</div>
   <div class="section-title text-center" style="font-size:1rem;">あなたの睡眠脳タイプ</div>
+  <div id="resultTypeLabel" class="text-center" style="font-size:1.15rem; font-weight:600; color:var(--accent-moon); margin:6px 0 4px; line-height:1.5;"></div>
 
   <div class="radar-wrap" style="position:relative; max-width:320px; margin:0 auto;">
     <div id="radarLabelTop" class="radar-label" style="position:absolute; top:0; left:50%; transform:translateX(-50%); font-size:0.75rem;"></div>
@@ -1543,9 +1597,17 @@ input[type="range"]::-moz-range-thumb {
   <!-- Secondary Type (composite only) -->
   <div id="secondaryTypeCard" style="display:none;"></div>
 
-  <!-- Precision Teaser -->
-  <div style="margin-top:16px; padding:14px 18px; background:rgba(167,139,250,0.06); border:1px solid rgba(167,139,250,0.12); border-radius:var(--radius-sm); font-size:0.78rem; color:var(--text-muted); line-height:1.7;">
-    ※ 7問の簡易診断に基づく概算値です。<strong style="color:var(--accent-purple);">B-Brain正式診断</strong>（80問）で、より精密な脳タイプ分析が可能です。
+  <!-- B-Brain Explainer -->
+  <div style="margin-top:16px; padding:16px 18px; background:rgba(167,139,250,0.06); border:1px solid rgba(167,139,250,0.16); border-radius:var(--radius-sm); line-height:1.75;">
+    <div style="font-size:0.82rem; color:var(--accent-purple); font-weight:600; margin-bottom:8px;">🧠 なぜ“あなた”は<span id="bbrainTypeName">この型</span>？</div>
+    <div style="font-size:0.8rem; color:var(--text-secondary);">
+      あなたの脳タイプは、B-Brainが脳を分ける<strong style="color:var(--text-primary);">4象限</strong>のひとつ（<span id="bbrainTypeSub" style="color:var(--accent-purple);">—</span>）。B-Brainは脳を「<strong style="color:var(--text-primary);">左脳／右脳</strong>」×「<strong style="color:var(--text-primary);">2次元／3次元</strong>」に分け、無意識の<strong style="color:var(--text-primary);">“考え方のクセ”</strong>を見える化する診断メソッドです。
+      今回の7問はそのお試し版。正式診断（80問）では、眠れない理由だけでなく、ストレスの溜め方・集中の仕方・人との関わり方のクセまで<strong style="color:var(--accent-moon);">数値で</strong>わかります。
+      <span style="color:var(--text-muted);">——「自分の取扱説明書が手に入る」感覚です。</span>
+    </div>
+    <div style="font-size:0.74rem; color:var(--text-muted); margin-top:10px; padding-top:10px; border-top:1px solid rgba(167,139,250,0.12);">
+      ※ 上の結果は7問の簡易診断に基づく概算値です。<strong style="color:var(--accent-purple);">B-Brain正式診断</strong>（80問）で、より精密な脳タイプ分析が可能になります。
+    </div>
   </div>
 
   <div class="spacer-s"></div>
@@ -1867,7 +1929,7 @@ input[type="range"]::-moz-range-thumb {
   </div>
 
   <div class="spacer-m"></div>
-  <button class="btn-primary" onclick="submitDay2Step1()">次へ</button>
+  <button class="btn-primary" id="d2SubmitBtn" onclick="submitDay2Step1()" style="opacity:0.45; pointer-events:none;">次へ</button>
 </div>
 
 <!-- ========== DAY 2 STEP 2: Risk Factor Reveal ========== -->
@@ -1939,26 +2001,32 @@ input[type="range"]::-moz-range-thumb {
   <div class="section-label">PREDICTION</div>
   <div class="section-title">予測される変化</div>
   <div style="font-size:0.82rem; color:var(--text-secondary); line-height:1.7; margin-bottom:24px;">
-    選択したアクションを実行した場合の<br>
-    <span id="d2PredictLabel" style="color:var(--accent-moon);"></span>スコアの予測変化です。
-    <br><span style="font-size:0.75rem; color:var(--text-muted);">※ 睡眠科学の一般データベースに基づく概算値</span>
+    今夜「<span id="d2PredLabel" style="color:var(--accent-moon);"></span>」対策を実行すると、<br>
+    あなたの<strong style="color:var(--text-primary);">睡眠スコア</strong>が上がる見込みです。
+    <br><span style="font-size:0.75rem; color:var(--text-muted);">睡眠スコア＝寝つき・夜中の目覚め・朝のスッキリ を100点にした&ldquo;眠れた感&rdquo;</span>
   </div>
   <div class="predict-container">
     <div class="predict-values">
       <div class="predict-val">
-        <div class="num" style="color:var(--text-secondary);" id="d2PredictCurrent">5</div>
-        <div class="lbl">現在</div>
+        <div class="num" style="color:var(--text-secondary);"><span id="d2PredBase">45</span><span style="font-size:0.5em; color:var(--text-muted); font-weight:400;"> 点</span></div>
+        <div class="lbl">今のスコア</div>
       </div>
       <div class="predict-arrow">→</div>
       <div class="predict-val">
-        <div class="num" style="color:var(--accent-moon);" id="d2PredictTarget">7</div>
-        <div class="lbl">予測</div>
+        <div class="num" style="color:var(--accent-moon);"><span id="d2PredTarget">56</span><span style="font-size:0.5em; color:var(--text-muted); font-weight:400;"> 点</span></div>
+        <div class="lbl">実行後の見込み</div>
       </div>
     </div>
     <div class="predict-bar-track">
-      <div class="predict-bar-fill" id="d2PredictBar"></div>
+      <div class="predict-bar-fill" id="d2PredBar"></div>
     </div>
+    <div style="display:flex; justify-content:space-between; font-size:0.68rem; color:var(--text-muted); margin-top:6px;">
+      <span>0点</span>
+      <span>100点（理想）</span>
+    </div>
+    <div style="text-align:center; margin-top:12px; font-size:0.9rem; color:var(--accent-moon); font-weight:500;">見込み <span id="d2PredDelta">+11</span> 点</div>
   </div>
+  <div style="font-size:0.75rem; color:var(--text-muted); margin-top:14px; text-align:center; line-height:1.6;">※ 睡眠科学の一般データベースに基づく概算です。<br>明日、実際のスコアと&ldquo;答え合わせ&rdquo;します。</div>
   <div class="spacer-l"></div>
   <button class="btn-primary" onclick="goToD2Step6()">次へ</button>
 </div>
@@ -2060,10 +2128,11 @@ input[type="range"]::-moz-range-thumb {
     </div>
   </div>
 
-  <div id="d3ExecFollow" style="display:none; font-size:0.85rem; color:var(--text-secondary); line-height:1.7; margin-top:-8px; margin-bottom:20px; padding:14px 16px; background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius-sm);"></div>
+  <div id="d3ExecFollow" class="exec-follow" style="display:none;"></div>
+  <div id="d3ExecReason" style="display:none; margin-bottom:16px;"></div>
 
   <div class="spacer-m"></div>
-  <button class="btn-primary" onclick="submitDay3Step1()">次へ</button>
+  <button class="btn-primary" id="d3SubmitBtn" onclick="submitDay3Step1()" style="opacity:0.45; pointer-events:none;">次へ</button>
 </div>
 
 <!-- ========== DAY 3 STEP 2: Before/After Visualization ========== -->
@@ -2073,15 +2142,18 @@ input[type="range"]::-moz-range-thumb {
     <span class="day-num">DAY 3</span>
     <span>STEP 2 / 5</span>
   </div>
-  <div class="section-label">BEFORE / AFTER</div>
-  <div class="section-title">2晩分のデータ比較</div>
-  <div id="d3BAMessage" style="font-size:0.85rem; color:var(--text-secondary); line-height:1.7; margin-bottom:20px;"></div>
+  <div class="section-label">SLEEP SCORE</div>
+  <div class="section-title">あなたの睡眠スコア</div>
+
+  <div id="d3ScoreHeader" style="margin:16px 0 20px;"></div>
+
+  <div id="d3BAMessage" style="font-size:0.78rem; color:var(--text-muted); line-height:1.6; margin-bottom:10px;"></div>
 
   <div class="ba-chart" id="d3BAChart"></div>
 
-  <div id="d3BAVerdict" style="margin-top:16px; padding:16px; background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius-sm); font-size:0.85rem; color:var(--text-secondary); line-height:1.7;"></div>
-
   <div id="d3PredictCompare" style="display:none; margin-top:16px;"></div>
+
+  <div id="d3BAVerdict" style="margin-top:16px; padding:16px; background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius-sm); font-size:0.85rem; color:var(--text-secondary); line-height:1.7;"></div>
 
   <div class="spacer-l"></div>
   <button class="btn-primary" onclick="goToD3Step3()">次へ</button>
@@ -2217,9 +2289,10 @@ input[type="range"]::-moz-range-thumb {
       <div class="exec-option" onclick="selectExecD4('none',this)">できな<br>かった</div>
     </div>
   </div>
-  <div id="d4ExecFollow" style="display:none; font-size:0.85rem; color:var(--text-secondary); line-height:1.7; margin-top:-8px; margin-bottom:20px; padding:14px 16px; background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius-sm);"></div>
+  <div id="d4ExecFollow" class="exec-follow" style="display:none;"></div>
+  <div id="d4ExecReason" style="display:none; margin-bottom:16px;"></div>
   <div class="spacer-m"></div>
-  <button class="btn-primary" onclick="submitDay4Step1()">次へ</button>
+  <button class="btn-primary" id="d4SubmitBtn" onclick="submitDay4Step1()" style="opacity:0.45; pointer-events:none;">次へ</button>
 </div>
 
 <!-- ========== DAY 4 STEP 2: 3-Night Trend ========== -->
@@ -2231,7 +2304,7 @@ input[type="range"]::-moz-range-thumb {
   <div id="d4TrendChart" style="background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius); padding:20px;"></div>
   <div id="d4TrendMsg" style="margin-top:16px; padding:16px; background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius-sm); font-size:0.85rem; color:var(--text-secondary); line-height:1.7;"></div>
   <div class="spacer-l"></div>
-  <button class="btn-primary" onclick="showScreen('d4step3')">次へ</button>
+  <button class="btn-primary" onclick="goToD4Step3()">次へ</button>
 </div>
 
 <!-- ========== DAY 4 STEP 3: 2 Pillars ========== -->
@@ -2368,9 +2441,10 @@ input[type="range"]::-moz-range-thumb {
       <div class="exec-option" onclick="selectExecD5('none',this)">どちらも<br>できなかった</div>
     </div>
   </div>
-  <div id="d5ExecFollow" style="display:none; font-size:0.85rem; color:var(--text-secondary); line-height:1.7; margin-top:-8px; margin-bottom:20px; padding:14px 16px; background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius-sm);"></div>
+  <div id="d5ExecFollow" class="exec-follow" style="display:none;"></div>
+  <div id="d5ExecReason" style="display:none; margin-bottom:16px;"></div>
   <div class="spacer-m"></div>
-  <button class="btn-primary" onclick="submitDay5Step1()">次へ</button>
+  <button class="btn-primary" id="d5SubmitBtn" onclick="submitDay5Step1()" style="opacity:0.45; pointer-events:none;">次へ</button>
 </div>
 
 <!-- ========== DAY 5 STEP 2: 4-Night Full Summary ========== -->
@@ -2453,6 +2527,9 @@ input[type="range"]::-moz-range-thumb {
     <ul class="plan-list plan-list-muted" id="d5PlanAList"></ul>
     <button class="plan-a-btn" onclick="selectPlanA()">今はこのまま続ける</button>
   </div>
+  <div style="text-align:center; margin-top:16px;">
+    <button onclick="showPlanDetails()" style="background:none; border:none; color:var(--accent-moon); font-size:0.85rem; cursor:pointer; padding:8px; text-decoration:underline; text-underline-offset:3px;">▸ プランの詳細・他のプランを見る</button>
+  </div>
   <div class="spacer-l"></div>
 </div>
 
@@ -2475,6 +2552,8 @@ input[type="range"]::-moz-range-thumb {
         <li>医師による診察・治療の代わりとなるものではありません</li>
         <li>体調に不安のある方は、医療機関への相談を優先してください</li>
         <li>提供される情報は一般的な睡眠改善の知見に基づくものです</li>
+        <li>本プログラムは、睡眠を妨げている<strong style="color:var(--text-primary);">"目立つ要因"を簡単に見つけ、最短で「眠れた」を体感する</strong>ことを目的としています。すべての不眠の解消や根本改善を保証するものではありません</li>
+        <li>効果には<strong style="color:var(--text-primary);">個人差</strong>があり、5日間での改善を保証するものではありません（根本改善はメンバーシップで継続的にサポートします）</li>
       </ul>
     </div>
     <div class="modal-actions">
@@ -2484,6 +2563,21 @@ input[type="range"]::-moz-range-thumb {
       <button class="btn-cancel" onclick="closeDisclaimer()">
         戻る
       </button>
+    </div>
+  </div>
+</div>
+
+<!-- ========== Plan Details Modal ========== -->
+<div class="modal-overlay" id="planDetailsModal">
+  <div class="modal-card" style="max-height:88vh; overflow-y:auto;">
+    <div class="modal-title">プランの詳細</div>
+    <div class="modal-body">
+      <p style="margin-bottom:16px;">5 NIGHTS RESET のその先は、3つのプランから選べます。あなたの「どこまで変えたいか」に合わせてお選びください。</p>
+      <div id="planDetailsList"></div>
+      <div style="font-size:0.72rem; color:var(--text-muted); margin-top:14px; line-height:1.6;">※ 価格・内容は現在準備中の仮の内容です。確定後に差し替えます。</div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closePlanDetails()">閉じる</button>
     </div>
   </div>
 </div>
@@ -2669,7 +2763,7 @@ const ACTIONS = {
   CAF: {
     L3: {
       A: { text:'今日から「カフェイン締切＝14時」をルール化する。14時以降はデカフェ・水・炭酸水のいずれかに切り替え。午前中は好きなだけ飲んでOK。', note:'なぜ効くのか：カフェインの半減期は5〜6時間。14時締切で就寝時には血中濃度が十分低下する', difficulty:'高' },
-      B: { text:'就寝時間から逆算して「最後のカフェイン＝○時」を計算する。例：23時就寝なら15時が最終。午後は1杯だけ。', note:'なぜ効くのか：逆算という得意な思考法で納得感が生まれ、実行率が上がる', difficulty:'中' },
+      B: { text:'就寝時間から逆算してカフェイン締切を決める。計算式は【就寝時刻 −8時間】。例：23時就寝 → 23−8＝15時が最終。それ以降はデカフェ・水・炭酸水に。午前〜15時は1〜2杯OK。', note:'なぜ効くのか：カフェインの半減期は約5〜6時間。就寝の8時間前で止めると、寝る頃には血中濃度が約1/4まで下がる（=半減期2回分）。だから「−8時間」。逆算という得意な思考法で納得感が生まれ、実行率が上がる', difficulty:'中' },
       C: { text:'午後のコーヒー1杯を緑茶に置き換える。コーヒー約90mgのカフェイン→緑茶約30mgで、約1/3にカット。味の変化も楽しめる。', note:'なぜ効くのか：完全にやめるのではなく量を減らす。数値で改善を実感できる', difficulty:'低' }
     },
     L2: {
@@ -2801,6 +2895,19 @@ const RISK_FACTORS = {
 };
 
 // ===== RISK RANKING LOGIC =====
+// effectWeight = 無料5日間で「短期・自力で出しやすい」度合い（効果量そのものではない）。
+// 5=即効/自力で可、3=対処療法どまり（根本はB-Brain=サブスク）、1=継続型で遅効。
+// severity（あなたの深刻度）を主、effectWeight を同点タイブレークに使う。
+const EFFECT_WEIGHT = { CAF:5, LGT:5, SCR:4, STR:3, EXR:1 };
+// 表示用バッジ（短期効果の"型"を可視化＝アピール／STRはB-Brainへの橋渡し）
+const D2_EFFECT_BADGE = {
+  CAF: { text:'⚡ 今夜から効きやすい', color:'var(--accent-moon)', bg:'rgba(240,199,96,0.10)', bd:'rgba(240,199,96,0.30)' },
+  LGT: { text:'⚡ 今夜から効きやすい', color:'var(--accent-moon)', bg:'rgba(240,199,96,0.10)', bd:'rgba(240,199,96,0.30)' },
+  SCR: { text:'⚡ 今夜から効きやすい', color:'var(--accent-moon)', bg:'rgba(240,199,96,0.10)', bd:'rgba(240,199,96,0.30)' },
+  STR: { text:'🩹 まずは応急ケア（根本はB-Brainで）', color:'var(--accent-purple)', bg:'rgba(167,139,250,0.08)', bd:'rgba(167,139,250,0.20)' },
+  EXR: { text:'🌱 続けて効くタイプ', color:'var(--text-muted)', bg:'transparent', bd:'var(--border)' }
+};
+
 function calculateRiskFactors() {
   const tl = JSON.parse(localStorage.getItem('timeline') || '{}');
   const env = JSON.parse(localStorage.getItem('environment') || '{}');
@@ -2833,13 +2940,13 @@ function calculateRiskFactors() {
     risks.push({ code:'STR', severity: Math.min(stressSev, 3) });
   }
 
-  // Sort by severity desc
-  risks.sort((a, b) => b.severity - a.severity);
+  // Sort by severity desc, tiebreak by short-term effectWeight desc
+  risks.sort((a, b) => b.severity - a.severity || EFFECT_WEIGHT[b.code] - EFFECT_WEIGHT[a.code]);
   const top3 = risks.slice(0, 3);
 
-  // Fill to 3 if needed
+  // Fill to 3 if needed (effectWeight desc so quick-win levers fill first)
   const used = top3.map(r => r.code);
-  for (const code of ['SCR','CAF','EXR','LGT','STR']) {
+  for (const code of ['CAF','LGT','SCR','STR','EXR']) {
     if (top3.length >= 3) break;
     if (!used.includes(code)) {
       top3.push({ code, severity: 1 });
@@ -2900,10 +3007,23 @@ function resetWakeReason(day) {
   if (oi) oi.value = '';
 }
 
+// 睡眠チェックの「次へ」ゲート：②覚醒回数（＋Day3以降は④実行）を選ぶまで進めない
+function gateSleepCheck(day) {
+  if (state['d'+day+'Step1Done']) return;
+  const btn = document.getElementById('d'+day+'SubmitBtn');
+  if (!btn) return;
+  const wakeOk = !!state['d'+day+'NightWake'];
+  const execOk = day === 2 ? true : !!state['d'+day+'ExecResult'];
+  const ok = wakeOk && execOk;
+  btn.style.opacity = ok ? '1' : '0.45';
+  btn.style.pointerEvents = ok ? 'auto' : 'none';
+}
+
 function selectWake(val, el) {
   document.querySelectorAll('#d2WakeOptions .wake-option').forEach(o => o.classList.remove('selected'));
   el.classList.add('selected');
   state.d2NightWake = val;
+  gateSleepCheck(2);
   document.getElementById('d2WakeReasonWrap').style.display = val !== 'none' ? 'block' : 'none';
   if (val === 'none') resetWakeReason(2);
 }
@@ -2930,7 +3050,7 @@ function submitDay2Step1() {
   const top3 = calculateRiskFactors();
   localStorage.setItem('riskFactorsTop3', JSON.stringify(top3));
 
-  const typeName = typeDefinitions[btKey]?.name || '';
+  const typeName = brainDisplayName();
   document.getElementById('d2TypeName').textContent = typeName;
 
   let html = '';
@@ -2939,6 +3059,8 @@ function submitDay2Step1() {
     const stars = idx === 0 ? '★★★' : idx === 1 ? '★★☆' : '★☆☆';
     const isPrimary = idx === 0;
     const isLocked = idx > 0;
+    const badge = D2_EFFECT_BADGE[risk.code];
+    const badgeHtml = badge ? `<div style="display:inline-block; margin:8px 0 2px; padding:3px 10px; font-size:0.72rem; font-weight:500; color:${badge.color}; background:${badge.bg}; border:1px solid ${badge.bd}; border-radius:999px;">${badge.text}</div>` : '';
     html += `
       <div class="risk-card ${isPrimary?'primary':''}" ${isLocked?'style="opacity:0.5; pointer-events:none;"':''}>
         <div class="risk-header">
@@ -2946,6 +3068,7 @@ function submitDay2Step1() {
           <span class="risk-label">${def.label}</span>
           <span class="risk-stars">${stars}</span>
         </div>
+        ${badgeHtml}
         <div class="risk-desc">${def.desc[btKey]}</div>
         ${isLocked?'<div class="risk-lock">🔒 サブスクで対処可能</div>':''}
       </div>`;
@@ -2981,7 +3104,10 @@ function goToD2Step3() {
   if (!actions) return;
 
   document.getElementById('d2ActionRiskLabel').textContent = RISK_FACTORS[primaryRisk].label;
-  document.getElementById('d2ActionHook').innerHTML = D2_ACTION_HOOKS[btKey];
+  document.getElementById('d2ActionHook').innerHTML = D2_ACTION_HOOKS[btKey]
+    + (primaryRisk === 'STR'
+      ? `<div style="margin-top:12px; padding:12px 14px; background:rgba(167,139,250,0.06); border:1px solid rgba(167,139,250,0.16); border-radius:var(--radius-sm); font-size:0.8rem; color:var(--text-secondary); line-height:1.65;">🩹 今夜のこれは<strong style="color:var(--text-primary);">対処療法</strong>——その場の眠りは助けます。ただしストレスの<strong style="color:var(--text-primary);">原因と、あなたの脳に最適な対処法</strong>は一人ひとり違います。そこは<strong style="color:var(--accent-purple);">B-Brain正式診断</strong>で個別に設計します（メンバーシップ）。</div>`
+      : '');
 
   // LGT common note
   const lgtNote = document.getElementById('d2LgtNote');
@@ -2997,7 +3123,7 @@ function goToD2Step3() {
         <div class="action-difficulty" style="color:${diffColor};">${diffLabel}</div>
         <div class="action-text">${a.text}</div>
         <div class="action-note">
-          <strong style="color:var(--text-secondary);">なぜ効くのか：</strong>${a.note}
+          <strong style="color:var(--text-secondary);">なぜ効くのか：</strong>${a.note.replace(/^なぜ効くのか[：:]\s*/,'')}
         </div>
       </div>`;
   });
@@ -3061,29 +3187,32 @@ function commitDay2Action() {
 
   // Go to Step5 after delay
   setTimeout(() => {
-    // Render prediction
-    const sixAxis = JSON.parse(localStorage.getItem('sixAxisScores') || '{}');
+    // Predicted change in the 100-point SLEEP SCORE (same scale as Day3's answer-matching)
     const riskDef = RISK_FACTORS[sel.riskCode];
-    const axisKey = riskDef.sixAxisKey;
-    const current = parseInt(sixAxis[axisKey]) || 5;
-    const predicted = Math.min(10, current + 1 + (sel.choice === 'A' ? 1 : 0));
+    const action = ACTIONS[sel.riskCode]?.[btKey]?.[sel.choice];
+    const checks = JSON.parse(localStorage.getItem('sleepChecks') || '[]');
+    const d2 = checks.find(c => c.day === 2);
+    const baseScore = sleepScoreOf(d2) ?? 40;
+    const predictedDelta = action?.difficulty === '高' ? 15 : action?.difficulty === '中' ? 11 : 8;
+    const predictedScore = Math.min(100, baseScore + predictedDelta);
 
-    // Save prediction for Day3 comparison
+    // Save prediction for Day3 answer-matching
     localStorage.setItem('day2Prediction', JSON.stringify({
       label: riskDef.label,
-      axisKey: axisKey,
-      current: current,
-      predicted: predicted,
-      riskCode: sel.riskCode
+      riskCode: sel.riskCode,
+      baseScore: baseScore,
+      predictedScore: predictedScore,
+      predictedDelta: predictedDelta
     }));
 
-    document.getElementById('d2PredictLabel').textContent = riskDef.label;
-    document.getElementById('d2PredictCurrent').textContent = current;
-    document.getElementById('d2PredictTarget').textContent = predicted;
+    document.getElementById('d2PredLabel').textContent = riskDef.label;
+    document.getElementById('d2PredBase').textContent = baseScore;
+    document.getElementById('d2PredTarget').textContent = predictedScore;
+    document.getElementById('d2PredDelta').textContent = '+' + predictedDelta;
 
     showScreen('d2step5');
     setTimeout(() => {
-      document.getElementById('d2PredictBar').style.width = (predicted * 10) + '%';
+      document.getElementById('d2PredBar').style.width = predictedScore + '%';
     }, 400);
   }, 1500);
 }
@@ -3101,6 +3230,7 @@ function completeDay2() {
   const flags = JSON.parse(localStorage.getItem('dayCompletionFlags') || '{}');
   flags.day2 = new Date().toISOString();
   localStorage.setItem('dayCompletionFlags', JSON.stringify(flags));
+  phCapture('day_complete', { day: 2, brain_type: phBrainType() });
 
   // Day3 unlock
   const now = new Date();
@@ -3149,11 +3279,24 @@ function showDay2Completed() {
   let timeDisp = '';
   if (t) { const d = new Date(t); timeDisp = `${d.getMonth()+1}月${d.getDate()}日 ${d.getHours()}:${d.getMinutes().toString().padStart(2,'0')}`; }
 
+  // Brain-type-specific completion encouragement (D2-06) — mirrors Day3/Day4 Complete
+  const encourageMsgs = {
+    L3:'リスク要因の特定とアクションの選定が完了しました。今夜の実行データが明日のbefore/after比較の基盤になります。アクションの効果を正確に測定するためにも、今夜の実行が最も重要なデータポイントです。',
+    L2:'今夜のアクションが決まりました。新しいルーティンの初日です。初めてのことは少し不安かもしれませんが、決めた手順通りにやれば大丈夫。明日の記録で、あなたの睡眠リズムに新しいパターンが刻まれ始めます。',
+    R3:'アクション選択完了！今夜が「新しい夜の過ごし方」の初日です。いつもと違う夜を体験してみてください。明日のDay3では2晩分のデータ比較に加えて、脳タイプのまだ明かされていない「もう1つの側面」が登場します。',
+    R2:'リスク要因を見つけて、アクションも選んで——今日もよく頑張りました。今夜は選んだアクションを無理のない範囲で試してみてください。うまくいかなくても全然大丈夫。明日のDay3で一緒に振り返りましょう。'
+  };
+
   document.querySelector('.container').innerHTML = `
     <div class="screen active visible" style="padding-top:60px;">
       <div style="text-align:center; margin-bottom:28px;">
         <div style="font-size:2.2rem; margin-bottom:12px;">🌙</div>
         <div class="title-en" style="font-size:1.6rem;">Day 2 Complete</div>
+      </div>
+      <div class="complete-section">
+        <div style="padding:20px; background:linear-gradient(135deg, var(--bg-card) 0%, rgba(240,199,96,0.04) 100%); border:1px solid rgba(240,199,96,0.12); border-radius:var(--radius); font-size:0.88rem; color:var(--text-secondary); line-height:1.85;">
+          ${encourageMsgs[btKey]}
+        </div>
       </div>
       <div class="complete-section">
         <div class="complete-section-title">TONIGHT'S ACTION</div>
@@ -3246,15 +3389,18 @@ function selectWakeD3(val, el) {
   state.d3NightWake = val;
   document.getElementById('d3WakeReasonWrap').style.display = val !== 'none' ? 'block' : 'none';
   if (val === 'none') resetWakeReason(3);
+  gateSleepCheck(3);
 }
 
 function selectExecD3(val, el) {
   document.querySelectorAll('#d3ExecOptions .exec-option').forEach(o => o.classList.remove('selected'));
   el.classList.add('selected');
   state.d3ExecResult = val;
+  gateSleepCheck(3);
 }
 
 function submitDay3Step1() {
+  if (state.d3Step1Done) { renderD3BeforeAfter(); showScreen('d3step2'); return; }
   const bt = localStorage.getItem('brainType') || 'L3';
   const btKey = (bt === 'BALANCED') ? 'L3' : bt;
 
@@ -3277,12 +3423,19 @@ function submitDay3Step1() {
   const execChecks = JSON.parse(localStorage.getItem('executionChecks') || '[]');
   execChecks.push({ day: 3, result: state.d3ExecResult || 'none', timestamp: new Date().toISOString() });
   localStorage.setItem('executionChecks', JSON.stringify(execChecks));
+  phCapture('exec_check', { day: 3, result: state.d3ExecResult || 'none' });
 
-  // Show follow message as interstitial
+  // Show follow message as interstitial (streak-aware: 2連続の非実行なら理由を聞く)
   const execVal = state.d3ExecResult || 'none';
-  const follow = D3_EXEC_FOLLOW[execVal]?.[btKey] || '';
   const followEl = document.getElementById('d3ExecFollow');
-  followEl.textContent = follow;
+  const nfStreak = nonFullStreak();
+  if ((execVal === 'partial' || execVal === 'none') && nfStreak >= 2) {
+    followEl.innerHTML = execRepeatMsg(nfStreak);
+    showExecReason(3);
+  } else {
+    followEl.textContent = D3_EXEC_FOLLOW[execVal]?.[btKey] || '';
+    hideExecReason(3);
+  }
   followEl.style.display = 'block';
   followEl.style.opacity = '0';
   followEl.style.transform = 'translateY(10px)';
@@ -3293,10 +3446,72 @@ function submitDay3Step1() {
   });
 
   // Transition to Step2 after the message is read
-  setTimeout(() => {
-    renderD3BeforeAfter();
-    showScreen('d3step2');
-  }, 2200);
+  state.d3Step1Done = true;
+  const proceedBtn = document.getElementById('d3SubmitBtn');
+  if (proceedBtn) proceedBtn.textContent = '次へ — 効果をデータで見る';
+}
+
+// ----- Sleep-score story helpers (shared) -----
+function sleepScoreOf(c) { return c ? d5ScoreFromMetric(d5Metric(c)) : null; }
+function sleepStage(score) {
+  if (score >= 80) return { name:'ぐっすり期', next:null, ceil:100 };
+  if (score >= 60) return { name:'ぐっすり手前', next:'ぐっすり期', ceil:80 };
+  if (score >= 40) return { name:'立て直し期', next:'ぐっすり手前', ceil:60 };
+  return { name:'浅い眠り期', next:'立て直し期', ceil:40 };
+}
+function execStreak() {
+  const ec = JSON.parse(localStorage.getItem('executionChecks') || '[]');
+  let n = 0;
+  for (let i = ec.length - 1; i >= 0; i--) { const r = ec[i].result; if (r === 'full' || r === 'partial') n++; else break; }
+  return n;
+}
+
+// ----- Repeated "couldn't do it" handling (2連続から理由を聞く＋連続数でコメント変更) -----
+function nonFullStreak() {
+  const ec = JSON.parse(localStorage.getItem('executionChecks') || '[]');
+  let n = 0;
+  for (let i = ec.length - 1; i >= 0; i--) { const r = ec[i].result; if (r === 'partial' || r === 'none') n++; else break; }
+  return n;
+}
+function execRepeatMsg(streak) {
+  return streak >= 3
+    ? '3日続けて、うまくいかなかったんですね。これはあなたのせいではなく、&ldquo;今のやり方があなたに合っていない&rdquo;サインかもしれません。少しだけ理由を教えてください——ぴったりの形に調整します。'
+    : '昨日に続いて、今日も難しかったんですね。無理に同じやり方を続けなくて大丈夫。理由を1つ選んでもらえれば、もっと合う形に変えられます。';
+}
+const EXEC_NONFULL_REASONS = [
+  { key:'time',     label:'時間がなかった',       hint:'もっと短い&ldquo;1分アクション&rdquo;に切り替えましょう。今夜はそれだけでOKです。', sub:'メンバーシップなら、AIが毎晩ちょうどいいタイミングでリマインドします。' },
+  { key:'forgot',   label:'忘れていた',           hint:'歯みがきなど&ldquo;毎晩必ずやること&rdquo;とセットにすると忘れません。',           sub:'メンバーシップのAIリマインドが、習慣化の最初の壁を越えさせます。' },
+  { key:'noeffect', label:'効果を感じない',       hint:'今のアクションが合っていないのかも。明日は別のアプローチを試せます。',               sub:'&ldquo;あなたに何が効くか&rdquo;はB-Brain正式診断で個別に設計できます。' },
+  { key:'hard',     label:'しんどい・気力がない', hint:'今夜は&ldquo;ハードル最小の1つ&rdquo;だけ。無理はしないでください。',               sub:'対面セッションで、あなたの負担が少ない形を一緒に組み立てられます。' },
+  { key:'other',    label:'その他',               hint:'できない夜があっても大丈夫。記録が続いていること自体に価値があります。',           sub:'' }
+];
+function showExecReason(day) {
+  const wrap = document.getElementById('d' + day + 'ExecReason');
+  if (!wrap) return;
+  wrap.innerHTML =
+    '<div style="font-size:0.8rem; color:var(--text-muted); margin:0 0 8px;">できなかった理由は？（1つ選ぶと、合う形を提案します）</div>' +
+    '<div class="exec-options">' +
+    EXEC_NONFULL_REASONS.map(r => `<div class="exec-option" onclick="pickExecReason(${day},'${r.key}',this)">${r.label}</div>`).join('') +
+    '</div>' +
+    `<div id="d${day}ExecReasonResp" style="display:none; margin-top:10px; padding:12px 14px; background:rgba(167,139,250,0.06); border:1px solid rgba(167,139,250,0.16); border-radius:var(--radius-sm); font-size:0.82rem; color:var(--text-secondary); line-height:1.65;"></div>`;
+  wrap.style.display = 'block';
+}
+function hideExecReason(day) {
+  const wrap = document.getElementById('d' + day + 'ExecReason');
+  if (wrap) { wrap.style.display = 'none'; wrap.innerHTML = ''; }
+}
+function pickExecReason(day, key, el) {
+  document.querySelectorAll('#d' + day + 'ExecReason .exec-option').forEach(o => o.classList.remove('selected'));
+  el.classList.add('selected');
+  const r = EXEC_NONFULL_REASONS.find(x => x.key === key);
+  const log = JSON.parse(localStorage.getItem('execReasonLog') || '[]');
+  log.push({ day, reason: key, timestamp: new Date().toISOString() });
+  localStorage.setItem('execReasonLog', JSON.stringify(log));
+  const resp = document.getElementById('d' + day + 'ExecReasonResp');
+  if (resp) {
+    resp.innerHTML = `<strong style="color:var(--text-primary);">${r.hint}</strong>` + (r.sub ? `<br><span style="color:var(--accent-purple);">${r.sub}</span>` : '');
+    resp.style.display = 'block';
+  }
 }
 
 function renderD3BeforeAfter() {
@@ -3408,45 +3623,66 @@ function renderD3BeforeAfter() {
     verdict.innerHTML = `<strong style="color:var(--text-secondary);">◆ 一時的な変動</strong><br><br>${msgs[btKey]}`;
   }
 
-  // Intro message
-  const msgEl = document.getElementById('d3BAMessage');
-  msgEl.innerHTML = `Day 1（何もしていない夜）と Day 2（アクション実行後）の<br>睡眠データを比較します。`;
-
-  // Prediction vs Actual comparison
+  // ===== Sleep-score story (unified 100-point) =====
+  const beforeScore = sleepScoreOf(day2Data) ?? 0;
+  const afterScore = sleepScoreOf(day3Data) ?? 0;
+  const scoreDelta = afterScore - beforeScore;
+  const stage = sleepStage(afterScore);
+  const streak = execStreak();
   const pred = JSON.parse(localStorage.getItem('day2Prediction') || 'null');
-  if (pred) {
+
+  // ① Score header: big score + gauge + stage + before→now
+  document.getElementById('d3ScoreHeader').innerHTML = `
+    <div style="text-align:center; margin-bottom:8px;">
+      <span style="font-family:var(--font-display); font-size:2.6rem; color:var(--accent-moon); line-height:1;">${afterScore}</span><span style="font-size:0.95rem; color:var(--text-muted);"> / 100点</span>
+    </div>
+    <div style="height:10px; background:var(--surface); border-radius:999px; overflow:hidden; margin-bottom:8px;">
+      <div id="d3ScoreGauge" style="width:0%; height:100%; background:linear-gradient(90deg,var(--accent-moon),var(--accent-gold)); border-radius:999px; transition:width 0.6s ease;"></div>
+    </div>
+    <div style="text-align:center; font-size:0.82rem; color:var(--text-secondary); margin-bottom:14px;">今の段階：<strong style="color:var(--accent-moon);">${stage.name}</strong></div>
+    <div style="display:flex; align-items:center; justify-content:center; gap:10px; font-size:0.9rem;">
+      <span style="color:var(--text-muted);">Day1 <strong>${beforeScore}</strong></span>
+      <span style="color:var(--text-muted);">→</span>
+      <span>今 <strong style="color:var(--accent-moon);">${afterScore}</strong></span>
+      <span style="background:rgba(240,199,96,0.12); color:${scoreDelta>=0?'var(--success)':'var(--text-secondary)'}; padding:2px 10px; border-radius:999px; font-size:0.85rem;">${scoreDelta>=0?'+':''}${scoreDelta}点</span>
+    </div>
+    <div style="text-align:center; font-size:0.74rem; color:var(--text-muted); margin-top:12px; line-height:1.6;">睡眠スコア＝寝つき・夜中の目覚め・朝のスッキリ を100点にした&ldquo;眠れた感&rdquo;</div>`;
+  setTimeout(() => { const g = document.getElementById('d3ScoreGauge'); if (g) g.style.width = afterScore + '%'; }, 400);
+
+  // ③ 内訳 label
+  document.getElementById('d3BAMessage').innerHTML = '内訳（Day1 → Day2 の体感変化）';
+
+  // ② Cause attribution + streak — prepended to the brain-type verdict
+  const causeHtml = anyImproved
+    ? `<div style="margin-bottom:12px; padding-left:12px; border-left:3px solid var(--accent-blue);"><strong style="color:var(--text-primary);">昨夜の「${pred ? pred.label : 'アクション'}対策」が効きました。</strong>実行した夜ほどスコアは伸びます。</div>`
+    : `<div style="margin-bottom:12px; padding-left:12px; border-left:3px solid var(--text-muted);">今夜もう一度実行すれば、ここから伸ばせます。1晩の変動で判断しないのがコツです。</div>`;
+  let streakHtml = '';
+  if (streak >= 2) streakHtml = `<div style="margin-bottom:12px; display:inline-flex; align-items:center; gap:8px; padding:8px 14px; background:rgba(240,199,96,0.10); border:1px solid rgba(240,199,96,0.30); border-radius:999px;"><span style="font-size:1.1rem;">🔥</span><span style="color:var(--accent-moon); font-weight:600;">${streak}日連続 実行中</span></div>`;
+  else if (streak === 1) streakHtml = `<div style="margin-bottom:12px; display:inline-flex; align-items:center; gap:8px; padding:8px 14px; background:rgba(240,199,96,0.10); border:1px solid rgba(240,199,96,0.30); border-radius:999px;"><span style="font-size:1.1rem;">🔥</span><span style="color:var(--accent-moon); font-weight:600;">実行スタート — この調子！</span></div>`;
+  verdict.innerHTML = (streakHtml ? streakHtml + '<br>' : '') + causeHtml + verdict.innerHTML;
+
+  // ④ Answer-matching (100-point, same scale) + next-stage hint
+  if (pred && pred.predictedDelta != null) {
     const predEl = document.getElementById('d3PredictCompare');
     predEl.style.display = 'block';
-    // Calculate actual change based on sleep check averages
-    const avgBefore = Math.round((beforeFall + beforeWake + beforeMorn) / 3 * 10) / 10;
-    const avgAfter = Math.round((afterFall + afterWake + afterMorn) / 3 * 10) / 10;
-    const actualChange = avgAfter - avgBefore;
-    const predictedChange = pred.predicted - pred.current;
-    const hitRate = actualChange >= predictedChange ? '達成' : '未達';
-    const hitColor = actualChange >= predictedChange ? 'var(--success)' : 'var(--accent-blue)';
-
+    const predDelta = pred.predictedDelta;
+    let matchLabel, matchColor;
+    if (scoreDelta >= predDelta) { matchLabel = '予測を上回りました！'; matchColor = 'var(--success)'; }
+    else if (scoreDelta > 0) { matchLabel = '予測には少し届かずも、改善しています'; matchColor = 'var(--accent-blue)'; }
+    else { matchLabel = '今回は横ばい。3晩のトレンドで見ていきましょう'; matchColor = 'var(--text-secondary)'; }
+    const nextHint = stage.next
+      ? `あと <strong style="color:var(--accent-moon);">${Math.max(1, stage.ceil - afterScore)}点</strong> で「${stage.next}（${stage.ceil}点）」に届きそう`
+      : 'ぐっすり期をキープ！この調子です';
     predEl.innerHTML = `
-      <div style="background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius); padding:20px;">
-        <div style="font-size:0.72rem; letter-spacing:0.12em; color:var(--accent-moon); font-weight:500; margin-bottom:12px;">PREDICTION vs ACTUAL</div>
-        <div style="font-size:0.82rem; color:var(--text-secondary); line-height:1.7; margin-bottom:16px;">
-          Day 2 で提示した<strong style="color:var(--accent-moon);">${pred.label}</strong>の予測変化との比較
+      <div style="background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius); padding:18px;">
+        <div style="font-size:0.72rem; letter-spacing:0.1em; color:var(--accent-moon); font-weight:500; margin-bottom:12px;">🎯 予測との答え合わせ</div>
+        <div style="display:flex; align-items:center; justify-content:center; gap:12px; font-size:0.95rem; margin-bottom:10px;">
+          <span style="color:var(--text-secondary);">予測 <strong>+${predDelta}点</strong></span>
+          <span style="color:var(--text-muted);">→</span>
+          <span>実際 <strong style="color:${matchColor};">${scoreDelta>=0?'+':''}${scoreDelta}点</strong></span>
         </div>
-        <div style="display:flex; justify-content:space-around; text-align:center;">
-          <div>
-            <div style="font-size:0.7rem; color:var(--text-muted); margin-bottom:4px;">予測スコア</div>
-            <div style="font-family:var(--font-display); font-size:1.6rem; color:var(--text-secondary);">${pred.current}</div>
-            <div style="font-size:0.85rem; color:var(--accent-moon);">→ ${pred.predicted}</div>
-          </div>
-          <div style="border-left:1px solid var(--border); margin:0 4px;"></div>
-          <div>
-            <div style="font-size:0.7rem; color:var(--text-muted); margin-bottom:4px;">実際の睡眠平均</div>
-            <div style="font-family:var(--font-display); font-size:1.6rem; color:var(--text-secondary);">${avgBefore.toFixed(1)}</div>
-            <div style="font-size:0.85rem; color:${hitColor};">→ ${avgAfter.toFixed(1)}</div>
-          </div>
-        </div>
-        <div style="margin-top:14px; text-align:center; font-size:0.78rem; color:var(--text-muted);">
-          ※ 睡眠体感3項目（寝つき・中途覚醒・目覚め）の平均値で比較
-        </div>
+        <div style="text-align:center; font-size:0.88rem; color:${matchColor}; font-weight:500;">${matchLabel}</div>
+        <div style="margin-top:14px; padding-top:12px; border-top:1px solid var(--border); text-align:center; font-size:0.85rem; color:var(--text-secondary);">📈 ${nextHint}</div>
       </div>`;
   }
 }
@@ -3531,7 +3767,7 @@ function renderD3CourseCorrection() {
         <div class="action-difficulty" style="color:${diffColor};">${diffLabel}</div>
         <div class="action-text">${a.text}</div>
         <div class="action-note">
-          <strong style="color:var(--text-secondary);">なぜ効くのか：</strong>${a.note}
+          <strong style="color:var(--text-secondary);">なぜ効くのか：</strong>${a.note.replace(/^なぜ効くのか[：:]\s*/,'')}
         </div>
       </div>`;
   });
@@ -3579,6 +3815,7 @@ function completeDay3() {
   const flags = JSON.parse(localStorage.getItem('dayCompletionFlags') || '{}');
   flags.day3 = new Date().toISOString();
   localStorage.setItem('dayCompletionFlags', JSON.stringify(flags));
+  phCapture('day_complete', { day: 3, brain_type: phBrainType() });
 
   // Day4 unlock
   const now = new Date();
@@ -3657,12 +3894,56 @@ function showDay3Locked() {
   const t = localStorage.getItem('day3UnlockTime');
   let timeDisp = '';
   if (t) { const d = new Date(t); timeDisp = `${d.getMonth()+1}月${d.getDate()}日 ${d.getHours()}:${d.getMinutes().toString().padStart(2,'0')}`; }
-  const waitMsg = D3_WAIT_MSG[btKey] || '';
+  const waitMsg = D2_WAIT_MSG[btKey] || '';
 
   document.querySelector('.container').innerHTML = `
     <div class="screen active visible" style="padding-top:80px; text-align:center;">
       <div style="font-size:2.2rem; margin-bottom:12px;">🔒</div>
       <div class="title-en" style="font-size:1.4rem;">Day 3 — まもなく開放</div>
+      <div class="spacer-m"></div>
+      <div style="font-size:0.88rem; color:var(--text-secondary); line-height:1.8;">${waitMsg}</div>
+      <div class="spacer-m"></div>
+      <div style="background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius); padding:20px;">
+        <div style="font-size:0.78rem; color:var(--text-muted);">開放予定時刻</div>
+        <div style="font-size:1.2rem; color:var(--accent-moon); font-weight:600; margin-top:6px;">${timeDisp}</div>
+      </div>
+    </div>`;
+}
+
+function showDay4Locked() {
+  const bt = localStorage.getItem('brainType') || 'L3';
+  const btKey = (bt === 'BALANCED') ? 'L3' : bt;
+  const t = localStorage.getItem('day4UnlockTime');
+  let timeDisp = '';
+  if (t) { const d = new Date(t); timeDisp = `${d.getMonth()+1}月${d.getDate()}日 ${d.getHours()}:${d.getMinutes().toString().padStart(2,'0')}`; }
+  const waitMsg = D3_WAIT_MSG[btKey] || '';
+
+  document.querySelector('.container').innerHTML = `
+    <div class="screen active visible" style="padding-top:80px; text-align:center;">
+      <div style="font-size:2.2rem; margin-bottom:12px;">🔒</div>
+      <div class="title-en" style="font-size:1.4rem;">Day 4 — まもなく開放</div>
+      <div class="spacer-m"></div>
+      <div style="font-size:0.88rem; color:var(--text-secondary); line-height:1.8;">${waitMsg}</div>
+      <div class="spacer-m"></div>
+      <div style="background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius); padding:20px;">
+        <div style="font-size:0.78rem; color:var(--text-muted);">開放予定時刻</div>
+        <div style="font-size:1.2rem; color:var(--accent-moon); font-weight:600; margin-top:6px;">${timeDisp}</div>
+      </div>
+    </div>`;
+}
+
+function showDay5Locked() {
+  const bt = localStorage.getItem('brainType') || 'L3';
+  const btKey = (bt === 'BALANCED') ? 'L3' : bt;
+  const t = localStorage.getItem('day5UnlockTime');
+  let timeDisp = '';
+  if (t) { const d = new Date(t); timeDisp = `${d.getMonth()+1}月${d.getDate()}日 ${d.getHours()}:${d.getMinutes().toString().padStart(2,'0')}`; }
+  const waitMsg = D4_WAIT_MSG[btKey] || '';
+
+  document.querySelector('.container').innerHTML = `
+    <div class="screen active visible" style="padding-top:80px; text-align:center;">
+      <div style="font-size:2.2rem; margin-bottom:12px;">🔒</div>
+      <div class="title-en" style="font-size:1.4rem;">Day 5 — まもなく開放</div>
       <div class="spacer-m"></div>
       <div style="font-size:0.88rem; color:var(--text-secondary); line-height:1.8;">${waitMsg}</div>
       <div class="spacer-m"></div>
@@ -3824,11 +4105,24 @@ const D4_ENCOURAGE = {
 };
 
 const D4_PILLAR_MSG = {
-  L3:'睡眠改善は単一要因では最適化できません。「環境」と「行動」の2軸を同時に押さえることで改善効果が掛け算になります。',
-  L2:'Day2で始めた「環境」のルーティンに、今日「行動」のルーティンを追加します。2つの手順を組み合わせて今夜の就寝プロセスを完成させましょう。',
-  R3:'Day2では「環境」を変えました。今日は「行動」——自分自身の夜の過ごし方を変えます。2つが揃ったとき、明日の朝が変わります。',
-  R2:'Day2で整えた「環境」に加えて、今日は「行動」の面からもあなたの眠りを支えます。2つの柱があなたの安心を両側から守ります。'
+  L3:'ここまで3晩、着実にデータを積み上げてきました。睡眠は単一要因では最適化できません。「環境」と「行動」を<strong style="color:var(--accent-moon);">同時に</strong>押さえると、効果は足し算ではなく<strong style="color:var(--accent-moon);">掛け算</strong>になります。<br>——だからこそ、2本目の柱を立てる<strong style="color:var(--text-primary);">今夜が5日間で最も伸びる夜</strong>。明日のスコアが一段跳ねます。',
+  L2:'3晩、同じリズムを守り続けてくれました。Day2で始めた「環境」のルーティンに、今日は「行動」のルーティンを重ねます。<br>2つの手順が揃うと、就寝プロセスが<strong style="color:var(--text-primary);">1つの完成形</strong>になります。<strong style="color:var(--accent-moon);">今夜がその総仕上げ</strong>。ここを越えれば、あとは繰り返すだけです。',
+  R3:'3晩よく続きました！Day2で「環境」を変え、今日はいよいよ「行動」——夜の過ごし方そのものを変えます。<br>2つが噛み合った瞬間がこのプログラムの<strong style="color:var(--accent-moon);">一番の見どころ</strong>。今夜のコンボで、明日の朝がどう変わるか——ここが一番おもしろい夜です。',
+  R2:'3晩、本当によく頑張りました。Day2で整えた「環境」に、今日は「行動」を加えて、<strong style="color:var(--text-primary);">両側から</strong>あなたの眠りを支えます。<br>2本の柱が揃う今夜は、5日間の<strong style="color:var(--accent-moon);">大切な節目</strong>。あと一歩、無理のないペースで一緒に越えましょう。'
 };
+
+// ===== DAY LOCK CONTROL =====
+// 本番仕様：Day完了から12時間後 or 翌朝5時（遅い方）で次のDayが開放される。
+// ?dev=1 はローカル環境（localhost / 127.0.0.1 / file直開き）でのみ有効なロック一時解除フラグ。本番URLでは無効。
+const IS_LOCAL_HOST = ['localhost', '127.0.0.1', ''].includes(window.location.hostname);
+function devLockBypass() {
+  return IS_LOCAL_HOST && new URLSearchParams(window.location.search).get('dev') === '1';
+}
+function dayLockedUntil(key) {
+  if (devLockBypass()) return null;
+  const t = localStorage.getItem(key);
+  return (t && Date.now() < new Date(t).getTime()) ? t : null;
+}
 
 // ===== INITIALIZATION =====
 function init() {
@@ -3837,21 +4131,22 @@ function init() {
   // Test reset: ?reset=1 clears all data and starts fresh
   if (params.get('reset') === '1') {
     const keysToRemove = [
-      'sixAxisScores','brainType','brainTypeScores','questionResponses',
+      'sixAxisScores','brainType','brainTypeLabel','brainTypeScores','questionResponses',
       'freeTextQ6','freeTextQ7','answerChangeCount','timeline','environment',
       'riskFactorsTop3','selectedAction','selectedRoutine','sleepChecks',
-      'executionChecks','courseCorrection','commitTimestamps','dayCompletionFlags',
+      'executionChecks','execReasonLog','courseCorrection','commitTimestamps','dayCompletionFlags',
       'planSelection','planSelectionTime','shareUsed',
       'day2UnlockTime','day3UnlockTime','day4UnlockTime','day5UnlockTime',
-      'tonightActionAccepted','day2Prediction','selectedRoutine'
+      'tonightActionAccepted','day2Prediction','selectedRoutine',
+      'currentConcern','concernLog','planDeadline'
     ];
     keysToRemove.forEach(k => localStorage.removeItem(k));
     window.location.href = window.location.pathname;
     return;
   }
 
-  // Test unlock: ?unlock=2 forces Day2 open (skip 12hr wait)
-  const unlockDay = params.get('unlock');
+  // Test unlock: ?unlock=2 forces Day2 open (skip 12hr wait). ローカル環境でのみ有効（本番URLでは無視）。
+  const unlockDay = IS_LOCAL_HOST ? params.get('unlock') : null;
   if (unlockDay === '2') {
     localStorage.setItem('day2UnlockTime', new Date(Date.now() - 60000).toISOString());
   }
@@ -3886,6 +4181,7 @@ function init() {
   }
 
   if (flags.day4) {
+    if (dayLockedUntil('day5UnlockTime')) { showDay5Locked(); return; }
     const bt = localStorage.getItem('brainType') || 'L3';
     const btKey = (bt === 'BALANCED') ? 'L3' : bt;
     document.getElementById('d5SleepMsg').textContent = D5_SLEEP_MSG[btKey];
@@ -3895,6 +4191,7 @@ function init() {
   }
 
   if (flags.day3) {
+    if (dayLockedUntil('day4UnlockTime')) { showDay4Locked(); return; }
     const bt = localStorage.getItem('brainType') || 'L3';
     const btKey = (bt === 'BALANCED') ? 'L3' : bt;
     document.getElementById('d4SleepMsg').textContent = D4_SLEEP_MSG[btKey];
@@ -3904,7 +4201,7 @@ function init() {
   }
 
   if (flags.day2) {
-    // DEV MODE: Day lock disabled for testing. Re-enable before production.
+    if (dayLockedUntil('day3UnlockTime')) { showDay3Locked(); return; }
     const bt = localStorage.getItem('brainType') || 'L3';
     const btKey = (bt === 'BALANCED') ? 'L3' : bt;
     document.getElementById('d3SleepMsg').textContent = D3_SLEEP_MSG[btKey];
@@ -3914,7 +4211,7 @@ function init() {
   }
 
   if (flags.day1) {
-    // DEV MODE: Day lock disabled for testing. Re-enable before production.
+    if (dayLockedUntil('day2UnlockTime')) { showDay2Locked(); return; }
     const bt = localStorage.getItem('brainType') || 'L3';
     const btKey = (bt === 'BALANCED') ? 'L3' : bt;
     document.getElementById('d2SleepMsg').textContent = D2_SLEEP_MSG[btKey];
@@ -3929,6 +4226,15 @@ function init() {
 
 // ===== SCREEN MANAGEMENT =====
 function showScreen(id) {
+  // PostHog: 各Dayの開始（各Dayの最初の画面を表示したとき1回だけ発火）
+  try {
+    var _phDayMap = { step1: 1, d2step1: 2, d3step1: 3, d4step1: 4, d5step1: 5 };
+    var _phDay = _phDayMap[id];
+    if (_phDay && !phDayStarted[_phDay]) {
+      phDayStarted[_phDay] = true;
+      phCapture('day_start', { day: _phDay, brain_type: phBrainType() });
+    }
+  } catch (e) {}
   document.querySelectorAll('.screen').forEach(s => {
     s.classList.remove('active','visible');
   });
@@ -3978,6 +4284,75 @@ function closeDisclaimer() {
 function acceptDisclaimer() {
   closeDisclaimer();
   startDiagnosis();
+}
+
+// ===== PLAN DETAILS MODAL =====
+function selectPlanFromDetails(planName) {
+  // β運用：どのプランも先行案内（LINE）へ集約。Stripe接続後は各プランの決済に差し替え可。
+  const target = STRIPE_SUBSCRIBE_URL || BETA_CTA_URL;
+  phCapture('cta_click', { target: STRIPE_SUBSCRIBE_URL ? 'stripe' : 'line' });
+  if (target) { location.href = target; }
+  else { alert('先行案内の受付は準備中です。\nBETA_CTA_URL（LINE公式アカウント）を設定してください。'); }
+}
+function showPlanDetails() {
+  phCapture('plan_modal_open');
+  const list = document.getElementById('planDetailsList');
+  list.innerHTML = D5_PLANS.map(p => {
+    const ctaLabel = p.note ? '先行エントリー（20名限定）' : 'このプランで先行案内を受け取る';
+    const ctaStyle = p.recommended
+      ? 'background:linear-gradient(135deg,var(--accent-moon),var(--accent-gold)); color:var(--bg-deep); border:none;'
+      : 'background:transparent; color:var(--accent-moon); border:1px solid rgba(240,199,96,0.4);';
+    return `
+    <div style="border:${p.recommended ? '2px solid var(--accent-moon)' : '1px solid var(--border)'}; border-radius:var(--radius); padding:16px; margin-bottom:12px; background:var(--bg-card);">
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:6px;">
+        <span style="font-size:1rem; font-weight:600; color:var(--text-primary);">${p.name}</span>
+        ${p.tag ? `<span style="font-size:0.68rem; color:var(--accent-moon); background:rgba(240,199,96,0.12); border:1px solid rgba(240,199,96,0.3); padding:2px 8px; border-radius:999px; white-space:nowrap;">${p.tag}</span>` : ''}
+        ${p.note ? `<span style="font-size:0.68rem; color:var(--text-muted); background:rgba(255,255,255,0.05); border:1px solid var(--border); padding:2px 8px; border-radius:999px; white-space:nowrap;">${p.note}</span>` : ''}
+      </div>
+      <div style="margin-bottom:8px;"><span style="font-size:1.3rem; font-weight:600; color:var(--accent-moon);">${p.price}</span><span style="font-size:0.8rem; color:var(--text-muted);">${p.unit}</span></div>
+      <div style="font-size:0.82rem; color:var(--text-secondary); line-height:1.6; margin-bottom:10px;">${p.desc}</div>
+      <ul style="list-style:none; padding:0; margin:0 0 14px;">
+        ${p.features.map(f => `<li style="font-size:0.82rem; color:var(--text-secondary); line-height:1.7; padding-left:18px; position:relative;"><span style="position:absolute; left:0; color:var(--success);">✓</span>${f}</li>`).join('')}
+      </ul>
+      <button onclick="selectPlanFromDetails('${p.name}')" style="width:100%; padding:12px; border-radius:var(--radius-sm); font-size:0.85rem; font-weight:500; cursor:pointer; ${ctaStyle}">${ctaLabel}</button>
+    </div>`;
+  }).join('');
+  document.getElementById('planDetailsModal').classList.add('show');
+}
+
+function closePlanDetails() {
+  document.getElementById('planDetailsModal').classList.remove('show');
+}
+
+// ===== DEV: export all local data as one JSON (future: プランB購入→アカウント作成→一括アップロードの受け口) =====
+// UIには露出しない。コンソールで exportAllData() を実行。
+function exportAllData() {
+  const keys = [
+    'sixAxisScores','brainType','brainTypeLabel','brainTypeScores','questionResponses',
+    'freeTextQ6','freeTextQ7','answerChangeCount','timeline','environment',
+    'riskFactorsTop3','selectedAction','selectedRoutine','sleepChecks',
+    'executionChecks','execReasonLog','courseCorrection','commitTimestamps','dayCompletionFlags',
+    'planSelection','planSelectionTime','shareUsed',
+    'day2UnlockTime','day3UnlockTime','day4UnlockTime','day5UnlockTime',
+    'tonightActionAccepted','day2Prediction','currentConcern','concernLog','planDeadline'
+  ];
+  const out = { app:'5NIGHTS_RESET', exportedAt:new Date().toISOString(), data:{} };
+  keys.forEach(k => {
+    const raw = localStorage.getItem(k);
+    if (raw === null) return;
+    try { out.data[k] = JSON.parse(raw); } catch (e) { out.data[k] = raw; }
+  });
+  console.log('[exportAllData]', out);
+  try {
+    const blob = new Blob([JSON.stringify(out, null, 2)], { type:'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `5nights_export_${new Date().toISOString().slice(0,10)}.json`;
+    document.body.appendChild(a); a.click(); a.remove();
+    URL.revokeObjectURL(url);
+  } catch (e) { console.warn('[exportAllData] download skipped', e); }
+  return out;
 }
 
 // ===== QUIZ LOGIC =====
@@ -4151,6 +4526,7 @@ function finishQuiz() {
 
   // Save to localStorage
   localStorage.setItem('brainType', state.brainType);
+  localStorage.setItem('brainTypeLabel', state.brainTypeLabel);
   localStorage.setItem('brainTypeScores', JSON.stringify(scores));
   localStorage.setItem('questionResponses', JSON.stringify(state.answers));
   if (state.freeTextQ6) localStorage.setItem('freeTextQ6', state.freeTextQ6);
@@ -4162,9 +4538,21 @@ function finishQuiz() {
   showScreen('step3');
 }
 
+// Returns the composite-aware display name (e.g. "ストラテジスト型ベースのハーモナイザー型" /
+// "バランス型" / single name). Reads the label persisted at diagnosis so it survives reload.
+function brainDisplayName() {
+  const lbl = localStorage.getItem('brainTypeLabel');
+  if (lbl) return lbl;
+  const bt = localStorage.getItem('brainType') || 'L3';
+  if (bt === 'BALANCED') return 'バランス型';
+  return typeDefinitions[bt]?.name || '';
+}
+
 // ===== RADAR CHART & RESULT =====
 function renderResult() {
   const scores = state.scores;
+  const labelEl = document.getElementById('resultTypeLabel');
+  if (labelEl) labelEl.textContent = state.brainTypeLabel || '';
   const maxScore = Math.max(...Object.values(scores), 1);
   const totalScore = Object.values(scores).reduce((a,b) => a+b, 0) || 1;
 
@@ -4216,6 +4604,10 @@ function renderResult() {
   // Primary type card
   const primaryKey = sorted[0][0];
   const primaryDef = typeDefinitions[primaryKey];
+  const bbName = document.getElementById('bbrainTypeName');
+  if (bbName) bbName.textContent = primaryDef.name;
+  const bbSub = document.getElementById('bbrainTypeSub');
+  if (bbSub) bbSub.textContent = primaryDef.sub;
   const primaryCard = document.getElementById('primaryTypeCard');
   primaryCard.innerHTML = `
     <div class="type-detail-card primary">
@@ -4693,6 +5085,7 @@ function completeDay1() {
   const flags = JSON.parse(localStorage.getItem('dayCompletionFlags') || '{}');
   flags.day1 = now;
   localStorage.setItem('dayCompletionFlags', JSON.stringify(flags));
+  phCapture('day_complete', { day: 1, brain_type: phBrainType() });
 
   // Calculate Day2 unlock time
   const completionTime = new Date();
@@ -4721,31 +5114,90 @@ function showDayCompleted() {
   const btKey = (bt === 'BALANCED') ? 'L3' : bt;
   const typeDef = typeDefinitions[btKey];
   const waitMsg = typeDef?.waitMsg || '';
+
+  // Brain-type-specific completion encouragement (D1-05) — mirrors Day3/Day4 Complete
+  const encourageMsgs = {
+    L3:'あなたの睡眠データの初期分析が完了しました。脳タイプの判定、タイムラインの妨害ポイント特定、環境評価——Day2以降の改善アクションを最適化するベースラインが揃っています。',
+    L2:'7問の診断、タイムライン、環境チェック——今日の手順をすべて完了しました。この記録が5日間のルーティン改善の土台になります。明日も同じ時間帯にこのページを開いてください。',
+    R3:'Day1クリア！自分の脳タイプがわかって、タイムラインの「ヤバいポイント」も見えました。でもここはまだ準備段階。明日のDay2から本当の変化が始まります。',
+    R2:'今日は初めてのことばかりだったのに、最後まで付き合ってくれてありがとうございます。あなたの睡眠パターンがしっかり記録されました。明日からは、あなたに合ったペースで一緒に改善していきましょう。'
+  };
   const scores = JSON.parse(localStorage.getItem('brainTypeScores') || '{}');
   const totalScore = Object.values(scores).reduce((a,b) => a+b, 0) || 1;
   const env = JSON.parse(localStorage.getItem('environment') || '{}');
   const tonightAccepted = localStorage.getItem('tonightActionAccepted') === 'yes';
   const envLabels = { 1:{A:'完全な暗闇',B:'ほぼ暗い',C:'光漏れあり',D:'明るい'}, 2:{A:'適温管理',B:'季節により不十分',C:'管理なし'}, 3:{A:'満足',B:'まあまあ',C:'不満あり'} };
 
-  // Score bars HTML
+  // Determine active (highlighted) types — composite-aware, mirrors the result screen
   const sorted = Object.entries(scores).sort((a,b) => b[1]-a[1]);
+  const topScore = sorted[0][1];
+  const tiedAtTop = sorted.filter(s => s[1] === topScore).length;
+  const isBalanced = (bt === 'BALANCED') || tiedAtTop >= 3;
+  let activeTypes;
+  if (isBalanced) {
+    activeTypes = sorted.filter(s => s[1] === topScore).map(s => s[0]);
+  } else {
+    activeTypes = [sorted[0][0]];
+    if (sorted[1] && (sorted[0][1] - sorted[1][1] <= 1)) activeTypes.push(sorted[1][0]);
+  }
+  const isComposite = !isBalanced && activeTypes.length >= 2;
+
+  // Score bars HTML — highlight every active type (so composite 38%/38% both glow)
   let scoreBarsHtml = '';
   sorted.forEach(([type, score]) => {
     const pct = Math.round((score / totalScore) * 100);
-    const isTop = type === sorted[0][0];
+    const isActive = activeTypes.includes(type);
     const def = typeDefinitions[type];
     scoreBarsHtml += `
       <div style="margin-bottom:10px;">
         <div style="display:flex; justify-content:space-between; font-size:0.78rem; margin-bottom:3px;">
-          <span style="color:${isTop?'var(--accent-moon)':'var(--text-muted)'}; font-weight:${isTop?'600':'400'};">${def.name}</span>
-          <span style="color:${isTop?'var(--accent-moon)':'var(--text-muted)'};">${pct}%</span>
+          <span style="color:${isActive?'var(--accent-moon)':'var(--text-muted)'}; font-weight:${isActive?'600':'400'};">${def.name}</span>
+          <span style="color:${isActive?'var(--accent-moon)':'var(--text-muted)'};">${pct}%</span>
         </div>
         <div style="height:4px; background:var(--surface); border-radius:4px; overflow:hidden;">
-          <div style="width:${pct}%; height:100%; border-radius:4px; background:${isTop?'linear-gradient(90deg,var(--accent-moon),var(--accent-gold))':'var(--surface-light)'};"></div>
+          <div style="width:${pct}%; height:100%; border-radius:4px; background:${isActive?'linear-gradient(90deg,var(--accent-moon),var(--accent-gold))':'var(--surface-light)'};"></div>
         </div>
       </div>
     `;
   });
+
+  // Brain type block — composite shows ○○型 × △△型 with both explained + subscription bridge
+  const typeExplain = (key, nameColor) => {
+    const d = typeDefinitions[key];
+    const feat = (d.feature.split('\n\n')[0]) || d.feature;
+    return `
+      <div class="result-type-name" style="font-size:1.02rem; color:${nameColor};">${d.name}</div>
+      <div class="result-type-sub">${d.sub}</div>
+      <div style="font-size:0.84rem; color:var(--accent-moon); margin:6px 0 8px; font-style:italic;">${d.catchcopy}</div>
+      <div style="font-size:0.82rem; color:var(--text-secondary); line-height:1.7;">${feat}</div>`;
+  };
+  let brainTypeBlockHtml;
+  if (isComposite) {
+    brainTypeBlockHtml = `
+      <div class="result-card">
+        <div style="text-align:center; font-size:1.12rem; font-weight:600; color:var(--accent-moon); margin-bottom:14px;">${typeDefinitions[activeTypes[0]].name} × ${typeDefinitions[activeTypes[1]].name}</div>
+        ${typeExplain(activeTypes[0], 'var(--text-primary)')}
+        <div style="text-align:center; font-size:1.5rem; color:var(--text-muted); margin:12px 0;">×</div>
+        ${typeExplain(activeTypes[1], 'var(--accent-blue)')}
+        <div style="margin-top:16px; padding:12px 14px; background:rgba(167,139,250,0.06); border:1px solid rgba(167,139,250,0.16); border-radius:var(--radius-sm); font-size:0.8rem; color:var(--text-secondary); line-height:1.65;">
+          ※ 5日間で2つの脳タイプ両方に最適化するのは難しいため、まずは最も優位な<strong style="color:var(--text-primary);">${typeDefinitions[activeTypes[0]].name}</strong>に集中して改善します。もう一方<strong style="color:var(--text-primary);">${typeDefinitions[activeTypes[1]].name}</strong>への個別最適化は、<strong style="color:var(--accent-purple);">B-Brain正式診断（メンバーシップ）</strong>で設計します。
+        </div>
+      </div>`;
+  } else if (isBalanced) {
+    brainTypeBlockHtml = `
+      <div class="result-card">
+        <div class="result-type-name" style="font-size:1.1rem;">バランス型</div>
+        <div class="result-type-sub">複数の思考傾向が均衡しています</div>
+        <div style="font-size:0.85rem; color:var(--text-secondary); margin-top:8px; line-height:1.7;">状況や環境によって異なる脳の使い方が現れるタイプです。まずは最も影響の大きい環境要因から整えます。より正確な脳タイプ分析は<strong style="color:var(--accent-purple);">B-Brain正式診断</strong>で可能になります。</div>
+      </div>`;
+  } else {
+    brainTypeBlockHtml = `
+      <div class="result-card">
+        <div class="result-type-name" style="font-size:1.1rem;">${typeDef.name}</div>
+        <div class="result-type-sub">${typeDef.sub}</div>
+        <div style="font-size:0.85rem; color:var(--text-secondary); margin-top:8px;">${typeDef.catchcopy}</div>
+      </div>`;
+  }
 
   container.innerHTML = `
     <div class="screen active visible" style="padding-top:60px;">
@@ -4754,14 +5206,17 @@ function showDayCompleted() {
         <div class="title-en" style="font-size:1.6rem;">Day 1 Complete</div>
       </div>
 
+      <!-- Encouragement -->
+      <div class="complete-section">
+        <div style="padding:20px; background:linear-gradient(135deg, var(--bg-card) 0%, rgba(240,199,96,0.04) 100%); border:1px solid rgba(240,199,96,0.12); border-radius:var(--radius); font-size:0.88rem; color:var(--text-secondary); line-height:1.85;">
+          ${encourageMsgs[btKey]}
+        </div>
+      </div>
+
       <!-- Brain Type -->
       <div class="complete-section">
         <div class="complete-section-title">YOUR BRAIN TYPE</div>
-        <div class="result-card">
-          <div class="result-type-name" style="font-size:1.1rem;">${typeDef.name}</div>
-          <div class="result-type-sub">${typeDef.sub}</div>
-          <div style="font-size:0.85rem; color:var(--text-secondary); margin-top:8px;">${typeDef.catchcopy}</div>
-        </div>
+        ${brainTypeBlockHtml}
       </div>
 
       <!-- Score Bars -->
@@ -4846,14 +5301,17 @@ function selectWakeD4(val, el) {
   state.d4NightWake = val;
   document.getElementById('d4WakeReasonWrap').style.display = val !== 'none' ? 'block' : 'none';
   if (val === 'none') resetWakeReason(4);
+  gateSleepCheck(4);
 }
 function selectExecD4(val, el) {
   document.querySelectorAll('#d4ExecOptions .exec-option').forEach(o => o.classList.remove('selected'));
   el.classList.add('selected');
   state.d4ExecResult = val;
+  gateSleepCheck(4);
 }
 
 function submitDay4Step1() {
+  if (state.d4Step1Done) { renderD4TrendChart(); showScreen('d4step2'); return; }
   const bt = localStorage.getItem('brainType') || 'L3';
   const btKey = (bt === 'BALANCED') ? 'L3' : bt;
   const data = {
@@ -4872,22 +5330,28 @@ function submitDay4Step1() {
   const execChecks = JSON.parse(localStorage.getItem('executionChecks') || '[]');
   execChecks.push({ day: 4, result: state.d4ExecResult || 'none', timestamp: new Date().toISOString() });
   localStorage.setItem('executionChecks', JSON.stringify(execChecks));
+  phCapture('exec_check', { day: 4, result: state.d4ExecResult || 'none' });
 
-  // Show follow message interstitial
+  // Show follow message interstitial (streak-aware: 2連続の非実行なら理由を聞く)
   const execVal = state.d4ExecResult || 'none';
-  const follow = D4_EXEC_FOLLOW[execVal]?.[btKey] || '';
   const followEl = document.getElementById('d4ExecFollow');
-  followEl.textContent = follow;
+  const nfStreak = nonFullStreak();
+  if ((execVal === 'partial' || execVal === 'none') && nfStreak >= 2) {
+    followEl.innerHTML = execRepeatMsg(nfStreak);
+    showExecReason(4);
+  } else {
+    followEl.textContent = D4_EXEC_FOLLOW[execVal]?.[btKey] || '';
+    hideExecReason(4);
+  }
   followEl.style.display = 'block';
   followEl.style.opacity = '0';
   followEl.style.transform = 'translateY(10px)';
   followEl.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
   requestAnimationFrame(() => { followEl.style.opacity = '1'; followEl.style.transform = 'translateY(0)'; });
 
-  setTimeout(() => {
-    renderD4TrendChart();
-    showScreen('d4step2');
-  }, 2200);
+  state.d4Step1Done = true;
+  const proceedBtn = document.getElementById('d4SubmitBtn');
+  if (proceedBtn) proceedBtn.textContent = '次へ — 推移を見る';
 }
 
 function renderD4TrendChart() {
@@ -4959,6 +5423,21 @@ function renderD4TrendChart() {
   document.getElementById('d4TrendMsg').innerHTML = `<strong style="color:var(--accent-moon);">${trend > 0.3 ? '✦ 改善傾向' : trend < -0.3 ? '◆ 一時的な変動' : '◆ まだ変化は見られません'}</strong><br><br>${trendMsgs[btKey]}`;
 }
 
+// 各入眠ルーティンの「ねらい/何をする」1行要約（選ぶ前に効果が分かるように）
+const ROUTINE_SUMMARY = {
+  L3: { light:'ランダムな単語連想で“考える回路”を強制オフ。思考ループを止めます', standard:'頭の中のタスクを紙に移し、脳に「もう覚えなくていい」と合図します', deep:'頭の中を分類して“整理完了”。仕上げにシャッフルで思考を停止させます' },
+  L2: { light:'秒数を固定した呼吸で副交感神経を睡眠モードに。毎晩同じ手順で安心します', standard:'決まった順番で体に意識を移し、外への警戒を解いていきます', deep:'力を入れて抜くを繰り返し、体を通常より深く脱力させます' },
+  R3: { light:'五感の“宝探し”ゲームで好奇心を満たし、自然に覚醒を下げます', standard:'好きな場所を想像で旅して、刺激欲を満たしながら入眠します', deep:'「起きていていい」と脳に許可しつつ、自然なまどろみへ導きます' },
+  R2: { light:'感情に名前をつけて手放し、心にたまった“在庫”を空にします', standard:'今日の良かったこと3つ＋自分を労う一言で、安心して眠ります', deep:'自分に「大変だったね」と声をかけ、慈しみで一日を区切ります' }
+};
+
+function goToD4Step3() {
+  const bt = localStorage.getItem('brainType') || 'L3';
+  const btKey = (bt === 'BALANCED') ? 'L3' : bt;
+  document.getElementById('d4PillarMsg').innerHTML = D4_PILLAR_MSG[btKey];
+  showScreen('d4step3');
+}
+
 function goToD4Step4() {
   const bt = localStorage.getItem('brainType') || 'L3';
   const btKey = (bt === 'BALANCED') ? 'L3' : bt;
@@ -4978,7 +5457,8 @@ function goToD4Step4() {
     html += `
       <div class="action-card" id="d4R_${lv.key}" onclick="pickD4Routine('${lv.key}')">
         <div class="action-difficulty" style="color:${lv.color};">${lv.label}（${r.time}）${r.tools !== '不要' ? ' — ' + r.tools + '使用' : ''}</div>
-        <div class="action-title" style="font-size:0.92rem; font-weight:500; color:var(--text-primary); margin:8px 0 6px;">${r.name}</div>
+        <div class="action-title" style="font-size:0.92rem; font-weight:500; color:var(--text-primary); margin:8px 0 4px;">${r.name}</div>
+        <div style="font-size:0.8rem; color:var(--accent-blue); line-height:1.55; margin-bottom:8px;">🌙 ねらい：${ROUTINE_SUMMARY[btKey]?.[lv.key] || ''}</div>
         <div class="action-text">${r.text}</div>
       </div>`;
   });
@@ -5036,6 +5516,7 @@ function commitDay4() {
   const flags = JSON.parse(localStorage.getItem('dayCompletionFlags') || '{}');
   flags.day4 = new Date().toISOString();
   localStorage.setItem('dayCompletionFlags', JSON.stringify(flags));
+  phCapture('day_complete', { day: 4, brain_type: phBrainType() });
 
   const now = new Date();
   const twelve = new Date(now.getTime() + 12*60*60*1000);
@@ -5113,12 +5594,13 @@ function startDay5FromComplete() { location.reload(); }
 // --- Editable plan content (swap freely when subscription plan is finalized) ---
 const D5_PRICE = '¥3,980';
 const STRIPE_SUBSCRIBE_URL = ''; // TODO: paste Stripe Payment Link (subscription) here before release
+const BETA_CTA_URL = 'https://lin.ee/xvuB4j3'; // LINE公式アカウント（β運用の先行案内導線）. STRIPE_SUBSCRIBE_URL が空の間のフォールバック先
 
 const D5_PLAN_B = [
   '5日間の全データを引き継ぎ',
-  'B-Brain正式診断（80問）で脳を数値化',
+  'B-Brain正式診断（80問）——続けたあなたにだけ、その扉が開きます',
   'ロックされた全5項目を段階的に解放',
-  'AIコーチが毎日パーソナライズ',
+  'AIチャットが毎日パーソナライズ',
   '食事・運動・ストレスの最適化プログラム'
 ];
 const D5_PLAN_B_BENEFIT = '7日以内の加入特典：無料対面セッション（20分）＋脳タイプ詳細レポート先行アクセス';
@@ -5130,8 +5612,21 @@ const D5_PLAN_A = [
   '今後の改善は自力で続けることになります'
 ];
 
+// 3-tier plan details（Day5は2択維持。3プランはこのモーダル内でのみ表示）
+const D5_PLANS = [
+  { name:'ライト', price:'¥1,980', unit:'/月', tag:'', note:'', recommended:false,
+    desc:'セルフプラン。自分のペースで続けたい方に。',
+    features:['毎日の記録＆睡眠スコア','朝のリセット・ループ','週次の自動レポート'] },
+  { name:'スタンダード', price:'¥3,980', unit:'/月', tag:'おすすめ', note:'', recommended:true,
+    desc:'AI伴走。データを引き継いで、続けるほど深くなる。',
+    features:['5日間の全データを引き継ぎ','AIチャット無制限','「なぜ効くか＋次の一手」を毎日','季節ごとの専門家コメント（年4回）','ロック項目を段階的に解放'] },
+  { name:'プレミアム', price:'¥14,800', unit:'/月', tag:'', note:'準備中・初期20名限定', recommended:false,
+    desc:'人間伴走。専門家と二人三脚で仕上げる。',
+    features:['月2回・30分の個別セッション','スタンダードの全内容'] }
+];
+
 const D5_SLEEP_MSG = {
-  L3:'5日間の最終データです。この5晩目の数値が、改善傾向を統計的に確定させます。昨夜の睡眠を正確に記録してください。',
+  L3:'5日間の最終データです。この最終晩の数値が、改善傾向を統計的に確定させます。昨夜の睡眠を正確に記録してください。',
   L2:'最終日も、いつもと同じ手順で昨夜の睡眠を記録しましょう。5日間同じリズムで続けてきたこと自体が、あなたの記録の信頼性を支えています。',
   R3:'ついに5日目！ラストの記録です。サクッと入力して、5日間の集大成を一緒に見にいきましょう。',
   R2:'最終日まで来てくれてありがとうございます。昨夜の睡眠を、いつも通り正直な感覚で教えてください。'
@@ -5180,14 +5675,17 @@ function selectWakeD5(val, el) {
   state.d5NightWake = val;
   document.getElementById('d5WakeReasonWrap').style.display = val !== 'none' ? 'block' : 'none';
   if (val === 'none') resetWakeReason(5);
+  gateSleepCheck(5);
 }
 function selectExecD5(val, el) {
   document.querySelectorAll('#d5ExecOptions .exec-option').forEach(o => o.classList.remove('selected'));
   el.classList.add('selected');
   state.d5ExecResult = val;
+  gateSleepCheck(5);
 }
 
 function submitDay5Step1() {
+  if (state.d5Step1Done) { renderD5Summary(); showScreen('d5step2'); return; }
   const bt = localStorage.getItem('brainType') || 'L3';
   const btKey = (bt === 'BALANCED') ? 'L3' : bt;
 
@@ -5211,40 +5709,50 @@ function submitDay5Step1() {
   const execFiltered = execChecks.filter(c => c.day !== 5);
   execFiltered.push({ day: 5, result: state.d5ExecResult || 'none', timestamp: new Date().toISOString() });
   localStorage.setItem('executionChecks', JSON.stringify(execFiltered));
+  phCapture('exec_check', { day: 5, result: state.d5ExecResult || 'none' });
 
   // Prepare static content for later steps now that all data is final
   populateD5Static();
 
-  // Interstitial follow message
+  // Interstitial follow message (streak-aware: 2連続の非実行なら理由を聞く)
   const execVal = state.d5ExecResult || 'none';
-  const follow = D5_EXEC_FOLLOW[execVal]?.[btKey] || '';
   const followEl = document.getElementById('d5ExecFollow');
-  followEl.textContent = follow;
+  const nfStreak = nonFullStreak();
+  if ((execVal === 'partial' || execVal === 'none') && nfStreak >= 2) {
+    followEl.innerHTML = execRepeatMsg(nfStreak);
+    showExecReason(5);
+  } else {
+    followEl.textContent = D5_EXEC_FOLLOW[execVal]?.[btKey] || '';
+    hideExecReason(5);
+  }
   followEl.style.display = 'block';
   followEl.style.opacity = '0';
   followEl.style.transform = 'translateY(10px)';
   followEl.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
   requestAnimationFrame(() => { followEl.style.opacity = '1'; followEl.style.transform = 'translateY(0)'; });
 
-  setTimeout(() => {
-    renderD5Summary();
-    showScreen('d5step2');
-  }, 2200);
+  state.d5Step1Done = true;
+  const proceedBtn = document.getElementById('d5SubmitBtn');
+  if (proceedBtn) proceedBtn.textContent = '次へ — 全データを見る';
 }
 
-// ----- Improvement computation (night 1 vs night 4) -----
+// ----- Improvement computation (first night vs final night) -----
 function d5WakeScore(v) { return v === 'none' ? 5 : v === 'once' ? 3 : 1; }
 function d5Metric(c) { return (c.fallingAsleep + d5WakeScore(c.nightWaking) + c.morningFeel) / 3; }
+// Convert the 1.0-5.0 self-report metric into a 0-100 "睡眠スコア" so the
+// before/after delta is bounded and intuitive (no ratio blow-ups like +200%).
+function d5ScoreFromMetric(m) { return Math.max(0, Math.min(100, Math.round((m - 1) / 4 * 100))); }
 
 function computeD5Improvement() {
   const checks = JSON.parse(localStorage.getItem('sleepChecks') || '[]');
   const first = checks.find(c => c.day === 2);
   const last = checks.find(c => c.day === 5);
-  if (!first || !last) return { pct: 0, trend: 'flat', valid: false };
-  const fm = d5Metric(first), lm = d5Metric(last);
-  const pct = Math.round((lm - fm) / fm * 100);
-  const trend = pct >= 8 ? 'up' : pct <= -8 ? 'down' : 'flat';
-  return { pct, trend, valid: true, firstMetric: fm, lastMetric: lm };
+  if (!first || !last) return { trend: 'flat', valid: false, firstScore: 0, lastScore: 0, delta: 0 };
+  const firstScore = d5ScoreFromMetric(d5Metric(first));
+  const lastScore = d5ScoreFromMetric(d5Metric(last));
+  const delta = lastScore - firstScore;
+  const trend = delta >= 5 ? 'up' : delta <= -5 ? 'down' : 'flat';
+  return { trend, valid: true, firstScore, lastScore, delta };
 }
 
 // ----- STEP 2: 4-night summary chart -----
@@ -5308,7 +5816,7 @@ function renderD5Summary() {
     R3:`正直、まだ数字は動ききっていません。でもそれは、まだ2割しか開けていないから。残りの8割を開けたとき、何が起きるか——気になりませんか？`,
     R2:`まだ大きな変化は見えていないかもしれません。でも焦らないで。あなたはちゃんと続けられた。手つかずの部分にこれから向き合えば、まだ良くなれます。`
   };
-  const tag = imp.trend === 'up' ? `✦ 改善傾向（${imp.pct > 0 ? '+' : ''}${imp.pct}%）` : imp.trend === 'down' ? '◆ 一時的な変動' : '◆ 変化はこれから';
+  const tag = imp.trend === 'up' ? `✦ 改善傾向（睡眠スコア ${imp.firstScore}→${imp.lastScore}）` : imp.trend === 'down' ? '◆ 一時的な変動' : '◆ 変化はこれから';
   document.getElementById('d5SummaryMsg').innerHTML = `<strong style="color:var(--accent-moon);">${tag}</strong><br><br>${msgs[btKey]}`;
 }
 
@@ -5321,7 +5829,7 @@ function goToD5Step3() {
 function buildRecipeCard() {
   const bt = localStorage.getItem('brainType') || 'L3';
   const btKey = (bt === 'BALANCED') ? 'L3' : bt;
-  const typeName = (bt === 'BALANCED') ? 'バランス型' : (typeDefinitions[btKey]?.name || '');
+  const typeName = brainDisplayName();
   const sel = JSON.parse(localStorage.getItem('selectedAction') || '{}');
   const envAction = ACTIONS[sel.riskCode]?.[btKey]?.[sel.choice];
   const routineSel = JSON.parse(localStorage.getItem('selectedRoutine') || '{}');
@@ -5332,9 +5840,9 @@ function buildRecipeCard() {
 
   let statHtml;
   if (imp.trend === 'up') {
-    statHtml = `<div class="recipe-stat"><div class="recipe-stat-num">+${imp.pct}%</div><div class="recipe-stat-label">4晩での睡眠体感スコア改善</div></div>`;
+    statHtml = `<div class="recipe-stat"><div class="recipe-stat-num">${imp.firstScore} → ${imp.lastScore}</div><div class="recipe-stat-label">睡眠スコア（100点満点）が +${imp.delta}点</div></div>`;
   } else {
-    statHtml = `<div class="recipe-stat"><div class="recipe-stat-num">5<span style="font-size:1rem;">晩</span></div><div class="recipe-stat-label">継続記録（あなたのベースライン完成）</div></div>`;
+    statHtml = `<div class="recipe-stat"><div class="recipe-stat-num">${imp.lastScore}<span style="font-size:1rem;">点</span></div><div class="recipe-stat-label">現在の睡眠スコア（100点満点）／5日間の記録が完成</div></div>`;
   }
 
   document.getElementById('d5RecipeCard').innerHTML = `
@@ -5358,9 +5866,9 @@ function buildRecipeCard() {
 function shareRecipe() {
   const bt = localStorage.getItem('brainType') || 'L3';
   const btKey = (bt === 'BALANCED') ? 'L3' : bt;
-  const typeName = (bt === 'BALANCED') ? 'バランス型' : (typeDefinitions[btKey]?.name || '');
+  const typeName = brainDisplayName();
   const imp = computeD5Improvement();
-  const impText = imp.trend === 'up' ? `睡眠体感が+${imp.pct}%改善しました。` : `5日間、睡眠の記録を続けました。`;
+  const impText = imp.trend === 'up' ? `睡眠スコアが${imp.firstScore}→${imp.lastScore}（100点満点）に改善しました。` : `5日間、睡眠の記録を続けました。`;
   const shareText = `【5 NIGHTS RESET】私の睡眠脳タイプは「${typeName}」。${impText} #REWIRESLEEPLAB`;
 
   localStorage.setItem('shareUsed', 'true');
@@ -5389,7 +5897,7 @@ function populateD5Static() {
     '運動種類と時間帯',
     'ストレス反応パターンと対処法',
     'やる気スイッチの構造',
-    'メンタルダウンの予防法'
+    'メンタルダウンの予防設計（最後の鍵）'
   ];
   let disc = '';
   opened.forEach(o => {
@@ -5437,6 +5945,11 @@ function goToD5Step6() {
   document.getElementById('d5PlanBList').innerHTML = D5_PLAN_B.map(x => `<li>${x}</li>`).join('');
   document.getElementById('d5PlanBBenefit').innerHTML = `<strong style="color:var(--accent-purple);">⏱ 7日以内の加入特典</strong><br>${D5_PLAN_B_BENEFIT.replace('7日以内の加入特典：','')}`;
   document.getElementById('d5PlanAList').innerHTML = D5_PLAN_A.map(x => `<li>${x}</li>`).join('');
+  // PostHog: Day5プラン画面表示（brain_type＋最終睡眠スコア）
+  try {
+    var _imp = computeD5Improvement();
+    phCapture('plan_view', { brain_type: phBrainType(), final_sleep_score: _imp ? _imp.lastScore : null });
+  } catch (e) {}
   showScreen('d5step6');
 }
 
@@ -5455,8 +5968,7 @@ function buildConcernText() {
 function saveCurrentConcern() {
   const concern = buildConcernText();
   localStorage.setItem('currentConcern', concern);
-  const bt = localStorage.getItem('brainType') || '';
-  const btName = (bt === 'BALANCED') ? 'バランス型' : (typeDefinitions[bt]?.name || '');
+  const btName = brainDisplayName();
   const log = JSON.parse(localStorage.getItem('concernLog') || '[]');
   const today = new Date().toISOString().slice(0, 10);
   if (!log.some(e => e.date === today && e.concern === concern)) {
@@ -5477,14 +5989,17 @@ function markDay5Complete(plan) {
   }
   const flags = JSON.parse(localStorage.getItem('dayCompletionFlags') || '{}');
   if (!flags.day5) { flags.day5 = now.toISOString(); localStorage.setItem('dayCompletionFlags', JSON.stringify(flags)); }
+  phCapture('day_complete', { day: 5, brain_type: phBrainType() });
 }
 
 function selectPlanA() {
+  phCapture('plan_select', { plan: 'A', brain_type: phBrainType() });
   markDay5Complete('A');
   renderClosingA();
 }
 
 function selectPlanB() {
+  phCapture('plan_select', { plan: 'B', brain_type: phBrainType() });
   markDay5Complete('B');
   renderClosingB();
 }
@@ -5493,7 +6008,7 @@ function selectPlanB() {
 function renderClosingA() {
   const bt = localStorage.getItem('brainType') || 'L3';
   const btKey = (bt === 'BALANCED') ? 'L3' : bt;
-  const typeName = (bt === 'BALANCED') ? 'バランス型' : (typeDefinitions[btKey]?.name || '');
+  const typeName = brainDisplayName();
   const deadline = localStorage.getItem('planDeadline');
 
   const sel = JSON.parse(localStorage.getItem('selectedAction') || '{}');
@@ -5504,7 +6019,7 @@ function renderClosingA() {
   const top3 = JSON.parse(localStorage.getItem('riskFactorsTop3') || '[]');
   const riskLine = top3.map((r, i) => `${i+1}. ${RISK_FACTORS[r.code]?.label || ''}`).join('　');
   const imp = computeD5Improvement();
-  const impLine = imp.trend === 'up' ? `睡眠体感スコア +${imp.pct}%` : '5晩の記録を継続';
+  const impLine = imp.trend === 'up' ? `睡眠スコア ${imp.firstScore} → ${imp.lastScore}（+${imp.delta}点／100点満点）` : `睡眠スコア ${imp.lastScore}／100点満点（5日間の記録が完成）`;
 
   // concern history (accumulates across repeated uses of the program)
   const log = JSON.parse(localStorage.getItem('concernLog') || '[]');
@@ -5577,9 +6092,10 @@ function renderClosingA() {
         <div class="countdown-sep">:</div>
         <div class="countdown-unit"><div class="countdown-num" id="cdS">--</div><div class="countdown-unit-label">秒</div></div>
       </div>
-      <div class="countdown-note">この時間内であれば、5日間のデータ引き継ぎ＋無料対面セッション（20分）が適用されます。<br><span style="color:var(--text-muted);">※パーソナライズされた改善データは7日後にアクセスできなくなります（上記の振り返りは保存されます）</span></div>
+      <div class="countdown-note">この時間内であれば、5日間のデータ完全引き継ぎ＋無料対面セッション（20分）＋詳細レポート先行アクセスが適用されます。<br><span style="color:var(--text-muted);">※7日を過ぎると、データの引き継ぎと無料対面セッションの特典は適用されません（上記の振り返りはこの端末に保存されます）。</span></div>
     </div>
     <button class="btn-primary" onclick="selectPlanB()">特典を使ってメンバーシップに進む</button>
+    <div style="text-align:center; font-size:0.85rem; color:var(--text-secondary); line-height:1.8; margin-top:18px;">もちろん、今夜のプランはこのまま続けられます。<br>どちらを選んでも、5日間やり切ったあなたは、もう一歩を踏み出しています。おやすみなさい。</div>
     <div style="height:60px;"></div>`;
   showScreen('d5step7');
   startD5Countdown(deadline);
@@ -5588,14 +6104,14 @@ function renderClosingA() {
 function copyD5Summary() {
   const bt = localStorage.getItem('brainType') || 'L3';
   const btKey = (bt === 'BALANCED') ? 'L3' : bt;
-  const typeName = (bt === 'BALANCED') ? 'バランス型' : (typeDefinitions[btKey]?.name || '');
+  const typeName = brainDisplayName();
   const sel = JSON.parse(localStorage.getItem('selectedAction') || '{}');
   const envAction = ACTIONS[sel.riskCode]?.[btKey]?.[sel.choice];
   const routineSel = JSON.parse(localStorage.getItem('selectedRoutine') || '{}');
   const routine = ACTIONS_ROUTINE[btKey]?.[routineSel.level];
   const concern = localStorage.getItem('currentConcern') || buildConcernText();
   const imp = computeD5Improvement();
-  const impLine = imp.trend === 'up' ? `睡眠体感スコア +${imp.pct}%` : '5晩の記録を継続';
+  const impLine = imp.trend === 'up' ? `睡眠スコア ${imp.firstScore} → ${imp.lastScore}（+${imp.delta}点／100点満点）` : `睡眠スコア ${imp.lastScore}／100点満点（5日間の記録が完成）`;
   const now = new Date();
   const dateStr = `${now.getFullYear()}.${String(now.getMonth()+1).padStart(2,'0')}.${String(now.getDate()).padStart(2,'0')}`;
 
@@ -5629,7 +6145,18 @@ ${impLine}
 }
 
 function renderClosingB() {
-  const hasLink = STRIPE_SUBSCRIBE_URL && STRIPE_SUBSCRIBE_URL.length > 0;
+  const hasStripe = STRIPE_SUBSCRIBE_URL && STRIPE_SUBSCRIBE_URL.length > 0;
+  const hasBeta = BETA_CTA_URL && BETA_CTA_URL.length > 0;
+  let ctaHtml;
+  if (hasStripe) {
+    ctaHtml = `<button class="btn-primary" onclick="phCtaNav('stripe','${STRIPE_SUBSCRIBE_URL}')">メンバーシップに申し込む（${D5_PRICE}/月）</button>`;
+  } else if (hasBeta) {
+    ctaHtml = `<button class="btn-primary" onclick="phCtaNav('line','${BETA_CTA_URL}')">先行案内を受け取る</button>
+         <div style="text-align:center; font-size:0.72rem; color:var(--text-muted); margin-top:10px;">正式受付の前に、先行案内をLINEでお届けします</div>`;
+  } else {
+    ctaHtml = `<button class="btn-primary" onclick="alert('先行案内の受付は準備中です。\\nBETA_CTA_URL（LINE公式アカウント）を設定してください。')">先行案内を受け取る</button>
+         <div style="text-align:center; font-size:0.72rem; color:var(--text-muted); margin-top:10px;">※ β運用：先行案内の導線は準備中です</div>`;
+  }
   document.getElementById('d5ClosingContent').innerHTML = `
     <div class="spacer-l"></div>
     <div style="text-align:center; margin-bottom:24px;">
@@ -5643,12 +6170,19 @@ function renderClosingB() {
       </div>
     </div>
     <div class="complete-section">
+      <div style="padding:16px 18px; background:rgba(167,139,250,0.06); border:1px solid rgba(167,139,250,0.16); border-radius:var(--radius-sm); line-height:1.75;">
+        <div style="font-size:0.82rem; color:var(--accent-purple); font-weight:600; margin-bottom:8px;">🧠 B-Brain って？</div>
+        <div style="font-size:0.8rem; color:var(--text-secondary);">
+          人の脳を「<strong style="color:var(--text-primary);">左脳／右脳</strong>」×「<strong style="color:var(--text-primary);">2次元／3次元</strong>」の4タイプに分け、あなたが無意識にやっている<strong style="color:var(--text-primary);">“考え方のクセ”</strong>を見える化する脳診断メソッドです。
+          5日間で使ったのは7問のお試し版。正式診断（80問）では、眠れない理由だけでなく、ストレスの溜め方・集中の仕方・人との関わり方のクセまで<strong style="color:var(--accent-moon);">数値で</strong>わかります。
+          <span style="color:var(--text-muted);">——「自分の取扱説明書」を手に、残り70%の眠りを設計していきます。</span>
+        </div>
+      </div>
+    </div>
+    <div class="complete-section">
       <div class="plan-benefit"><strong style="color:var(--accent-purple);">⏱ 7日以内の加入特典</strong><br>${D5_PLAN_B_BENEFIT.replace('7日以内の加入特典：','')}</div>
     </div>
-    ${hasLink
-      ? `<button class="btn-primary" onclick="location.href='${STRIPE_SUBSCRIBE_URL}'">メンバーシップに申し込む（${D5_PRICE}/月）</button>`
-      : `<button class="btn-primary" onclick="alert('決済リンクは現在準備中です。\\nStripe Payment Link を STRIPE_SUBSCRIBE_URL に設定してください。')">メンバーシップに申し込む（${D5_PRICE}/月）</button>
-         <div style="text-align:center; font-size:0.72rem; color:var(--text-muted); margin-top:10px;">※ 決済リンク接続前のプレビュー状態です</div>`}
+    ${ctaHtml}
     <div style="height:60px;"></div>`;
   showScreen('d5step7');
   if (d5CountdownTimer) { clearInterval(d5CountdownTimer); d5CountdownTimer = null; }
@@ -5697,10 +6231,10 @@ function showDay5Terminal() {
 function confirmReset() {
   if (confirm('すべてのデータをリセットして最初からやり直しますか？\n\n※ 入力したデータは全て消去されます')) {
     const keysToRemove = [
-      'sixAxisScores','brainType','brainTypeScores','questionResponses',
+      'sixAxisScores','brainType','brainTypeLabel','brainTypeScores','questionResponses',
       'freeTextQ6','freeTextQ7','answerChangeCount','timeline','environment',
       'riskFactorsTop3','selectedAction','selectedRoutine','sleepChecks',
-      'executionChecks','courseCorrection','commitTimestamps','dayCompletionFlags',
+      'executionChecks','execReasonLog','courseCorrection','commitTimestamps','dayCompletionFlags',
       'planSelection','planSelectionTime','shareUsed',
       'day2UnlockTime','day3UnlockTime','day4UnlockTime','day5UnlockTime',
       'tonightActionAccepted','day2Prediction'
