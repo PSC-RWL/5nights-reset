@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>REWIRE SLEEP LAB｜脳の回路を、眠りで書き換える。</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Zen+Kaku+Gothic+New:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* ===================================================================
+   v5「MAISON + CRO」— v4の引き算の高級感を維持したまま、売上導線を追加
+   追加：①ヒーロー信頼線 ②体験者の声（枠） ③オファーカード（5 NIGHTS RESET）
+        ④個別相談の独立オファー ⑤LINE第二導線 ⑥計測フック
+   原則：塗らない・光らせない・詰めない。装飾は線と間（ま）だけ。
+=================================================================== */
+:root{
+  --ink:#06070F;          /* 墨の夜 */
+  --ink2:#090B16;
+  --gold:#C9AF7B;         /* シャンパンゴールド（彩度を落とす） */
+  --gold-soft:rgba(201,175,123,.55);
+  --ivory:#EDE8DC;
+  --sub:#B0B4CA;        /* 説明文字：可読性優先で明度UP（5DAYと同方針） */
+  --hair:rgba(201,175,123,.28);   /* 金のヘアライン */
+  --hair2:rgba(154,157,180,.16);
+  --dawn-ink:#4A3826;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:linear-gradient(180deg,
+    #0B0A1E 0%, var(--ink) 22%, var(--ink) 58%, #0B0A1E 76%,
+    #2B2337 85%, #8A6A5E 91%, #D8B896 95.5%, #F3E7D2 100%);
+  color:var(--ivory);
+  font-family:'Zen Kaku Gothic New',sans-serif;
+  font-weight:400; line-height:2.1; font-size:15.5px;
+  letter-spacing:.04em; overflow-x:hidden;
+}
+h1,h2,h3{font-family:'Shippori Mincho',serif;font-weight:500;letter-spacing:.14em}
+.en{font-family:'Cormorant Garamond',serif}
+section{padding:130px 28px;position:relative}
+.inner{max-width:840px;margin:0 auto}
+h2{font-size:clamp(22px,4.4vw,30px);line-height:2;margin-bottom:34px}
+p.lead{color:var(--sub);font-size:15px}
+.center{text-align:center}
+
+/* 額装：ページ全体を細い金線で縁取る（招待状の意匠） */
+#frame{position:fixed;inset:14px;border:1px solid var(--hair);z-index:50;pointer-events:none}
+#grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.04;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E")}
+section,header,footer{z-index:2}
+
+/* ===== 章番号（N°）＝夜の時刻 ===== */
+.stage{display:flex;align-items:baseline;gap:16px;margin-bottom:44px}
+.stage .no{font-family:'Cormorant Garamond',serif;font-size:15px;color:var(--gold);letter-spacing:.18em;font-style:italic}
+.stage .k{font-family:'Shippori Mincho',serif;font-size:15px;color:var(--ivory);letter-spacing:.5em}
+.stage .rule{flex:1;height:1px;background:linear-gradient(90deg,var(--hair),transparent);align-self:center}
+.stage .time{font-family:'Cormorant Garamond',serif;font-size:12px;color:var(--sub);letter-spacing:.3em}
+
+.rv{opacity:0;transform:translateY(26px);transition:opacity 1.1s cubic-bezier(.2,.6,.2,1),transform 1.1s cubic-bezier(.2,.6,.2,1)}
+.rv.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+
+/* ===== 進捗（金のヘアライン） ===== */
+#progressWrap{position:fixed;top:0;left:0;right:0;z-index:60;background:rgba(6,7,15,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--hair2);padding:10px 20px;display:flex;align-items:center;gap:14px;transform:translateY(-110%);transition:transform .5s}
+#progressWrap.show{transform:none}
+#progressWrap .plabel{font-size:10.5px;color:var(--sub);letter-spacing:.22em;white-space:nowrap}
+#progressWrap .ptrack{flex:1;height:1px;background:var(--hair2);overflow:visible;position:relative}
+#progressWrap .pfill{height:1px;width:0%;background:var(--gold);transition:width .7s ease;position:relative}
+#progressWrap .pfill::after{content:"";position:absolute;right:-3px;top:-3px;width:7px;height:7px;border-radius:50%;background:var(--gold)}
+#progressWrap .pcount{font-family:'Cormorant Garamond',serif;font-size:13px;color:var(--gold);white-space:nowrap;letter-spacing:.1em}
+
+/* ===== CTA：静かな金 ===== */
+.cta{display:inline-block;background:var(--gold);color:#171204;font-weight:500;font-size:14.5px;padding:19px 54px;border-radius:2px;text-decoration:none;letter-spacing:.32em;font-family:'Shippori Mincho',serif;transition:all .35s;position:relative}
+.cta::after{content:"";position:absolute;inset:5px;border:1px solid rgba(23,18,4,.28)}
+.cta:hover{background:#D8C08C;letter-spacing:.36em}
+.cta-note{display:block;margin-top:16px;font-size:11px;color:var(--sub);letter-spacing:.24em}
+
+/* ゴースト（第二導線）：金線のみ */
+.cta-ghost{display:inline-block;border:1px solid var(--hair);padding:13px 32px;color:var(--sub);font-size:12px;letter-spacing:.2em;text-decoration:none;font-family:'Shippori Mincho',serif;transition:all .3s;background:transparent}
+.cta-ghost:hover{color:var(--gold);border-color:var(--gold-soft)}
+
+/* ============================================================
+   ① 宵：余白の中の宣言
+============================================================ */
+.hero{min-height:100vh;display:flex;align-items:center;position:relative;padding:0 28px}
+.brand{position:absolute;top:44px;left:0;right:0;text-align:center;z-index:5}
+.brand .b1{font-family:'Cormorant Garamond',serif;font-size:13px;letter-spacing:.62em;color:var(--gold);display:block}
+.brand .b2{font-size:9px;letter-spacing:.5em;color:var(--sub);display:block;margin-top:8px}
+.stars i{position:absolute;width:1px;height:1px;border-radius:50%;background:var(--ivory);opacity:.35;animation:tw 6s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.1}50%{opacity:.5}}
+@media (prefers-reduced-motion:reduce){.stars i{animation:none}}
+.stars{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+
+.hero-grid{position:relative;z-index:3;flex:1;max-width:1000px;margin:0 auto;display:grid;grid-template-columns:1fr auto;align-items:center;gap:40px;padding:130px 0 90px}
+.hero-left{display:flex;flex-direction:column;gap:38px;justify-content:flex-end}
+.hero-sub{color:var(--sub);font-size:clamp(13px,2.8vw,15px);letter-spacing:.18em;line-height:2.4}
+.hero-sub::before{content:"";display:block;width:36px;height:1px;background:var(--gold);margin-bottom:22px}
+
+/* 信頼線：実績を宵のうちに一度だけ小声で */
+.hero-trust{font-size:10.5px;color:var(--sub);letter-spacing:.14em;display:flex;align-items:center;gap:12px;line-height:1.9}
+.hero-trust::before{content:"";width:22px;height:1px;background:var(--hair);flex:none}
+.hero-trust b{color:var(--gold);font-weight:500}
+
+.hero-right{display:flex;align-items:center;gap:clamp(24px,5vw,64px)}
+.v-title{writing-mode:vertical-rl;font-family:'Shippori Mincho',serif;font-weight:500;font-size:clamp(28px,5.6vw,48px);line-height:2.15;letter-spacing:.3em;height:min(64vh,560px)}
+
+/* 線画の月：塗らない。細い金線と欠けだけで描く */
+.moonart{flex:none;width:clamp(170px,24vw,260px);height:clamp(170px,24vw,260px);position:relative;transition:opacity 1s}
+.moonart svg{width:100%;height:100%;display:block}
+.moonart.dim{opacity:.45}
+
+/* 0問目：招待状のカード */
+.q0{border:1px solid var(--hair);padding:38px 34px;background:rgba(6,7,15,.6);backdrop-filter:blur(8px);max-width:430px;position:relative}
+.q0::after{content:"";position:absolute;inset:6px;border:1px solid var(--hair2);pointer-events:none}
+.q0 .qtag{font-family:'Cormorant Garamond',serif;font-size:12px;color:var(--gold);letter-spacing:.42em;margin-bottom:16px;font-style:italic}
+.q0 h3{font-size:18px;margin-bottom:26px;font-weight:500;letter-spacing:.1em}
+.q0 .btns{display:flex;gap:0;border:1px solid var(--hair)}
+.qbtn{flex:1;padding:14px 0;border:none;background:transparent;color:var(--ivory);font-size:14px;font-family:'Shippori Mincho',serif;cursor:pointer;transition:all .3s;letter-spacing:.4em;text-indent:.4em}
+.qbtn + .qbtn{border-left:1px solid var(--hair)}
+.qbtn:hover{color:var(--gold)}
+.qbtn.sel{background:var(--gold);color:#171204}
+.q0 .after{max-height:0;overflow:hidden;transition:max-height .7s ease}
+.q0 .after.open{max-height:340px}
+.q0 .after p{font-size:13.5px;color:var(--sub);margin:22px 0;line-height:2.2}
+.handoff{font-size:10.5px;color:var(--sub);margin-top:14px;letter-spacing:.08em;opacity:.75}
+.scrollcue{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);color:var(--sub);font-size:9px;letter-spacing:.5em;writing-mode:vertical-rl;z-index:3;opacity:.7}
+.scrollcue::after{content:"";display:block;width:1px;height:52px;margin:12px auto 0;background:linear-gradient(var(--gold-soft),transparent)}
+
+/* ============================================================
+   ② 共感：カードをやめ、目録（リスト）の格式で
+============================================================ */
+.regis{margin:44px 0 26px;border-top:1px solid var(--hair)}
+.reg{display:flex;align-items:center;gap:26px;padding:30px 8px;border-bottom:1px solid var(--hair2);cursor:pointer;transition:all .35s;position:relative}
+.reg:hover{padding-left:16px}
+.reg .rnum{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:20px;color:var(--gold);width:30px;flex:none;transition:opacity .3s}
+.reg p{font-size:16px;letter-spacing:.1em;font-family:'Shippori Mincho',serif;flex:1}
+.reg .mark{width:22px;height:22px;border:1px solid var(--hair);border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-size:11px;color:transparent;transition:all .3s}
+.reg.sel{border-bottom-color:var(--gold-soft)}
+.reg.sel .mark{background:var(--gold);border-color:var(--gold);color:#171204}
+.tapnote{font-size:11px;color:var(--sub);letter-spacing:.3em}
+#symMsg{font-size:14.5px;min-height:2em;margin-top:22px;letter-spacing:.08em}
+#symMsg b{color:var(--gold);font-weight:500}
+
+/* ============================================================
+   ③ 脳タイプ：金線の額に納めた伏せ札
+============================================================ */
+.types{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin:52px 0 26px;perspective:1100px}
+.type{aspect-ratio:3/4.4;position:relative;cursor:pointer;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.type.flip{transform:rotateY(180deg)}
+.type .fA,.type .fB{position:absolute;inset:0;border:1px solid var(--hair);backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:16px;background:var(--ink2)}
+.type .fA::after,.type .fB::after{content:"";position:absolute;inset:6px;border:1px solid var(--hair2);pointer-events:none}
+.type .fA .rnum{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:15px;color:var(--sub);letter-spacing:.2em}
+.type .fA .q{font-family:'Shippori Mincho',serif;font-size:32px;color:var(--gold)}
+.type:hover .fA{border-color:var(--gold-soft)}
+.type .fB{transform:rotateY(180deg);text-align:center;border-color:var(--gold-soft)}
+.type .fB p{font-size:12.5px;line-height:2;font-family:'Shippori Mincho',serif;letter-spacing:.08em}
+.type .fB em{font-style:normal;font-size:9.5px;color:var(--gold);letter-spacing:.28em}
+#typeMsg{font-size:13px;color:var(--sub);min-height:1.8em;margin-bottom:38px;letter-spacing:.1em}
+#typeMsg b{color:var(--gold);font-weight:500}
+
+/* ============================================================
+   ④ 3ステップ：月相を線画で
+============================================================ */
+.steps{margin:56px 0 8px;position:relative}
+.steps::before{content:"";position:absolute;left:32px;top:24px;bottom:24px;width:1px;background:linear-gradient(var(--hair2),var(--gold-soft))}
+.step{display:flex;gap:34px;align-items:flex-start;padding:30px 0}
+.ph{flex:none;width:64px;height:64px;border-radius:50%;border:1px solid var(--gold-soft);position:relative;z-index:1;background:var(--ink)}
+.ph.you{border-style:dashed;display:flex;align-items:center;justify-content:center;font-size:9.5px;color:var(--gold);letter-spacing:.12em;text-align:center;line-height:1.6}
+.ph.new{}
+.ph.half::after{content:"";position:absolute;top:0;left:0;width:50%;height:100%;border-radius:32px 0 0 32px;background:var(--gold);opacity:.85}
+.ph.full{background:var(--gold)}
+.step h3{font-size:18px;margin-bottom:8px;font-weight:500}
+.step .price{color:var(--gold);font-size:13px;margin-left:12px;font-family:'Cormorant Garamond',serif;letter-spacing:.1em}
+.step p{color:var(--sub);font-size:14.5px}
+.step .youline{font-size:14px}
+.step .youline b{color:var(--gold);font-weight:500}
+
+/* ============================================================
+   ⑤ 実績：数字を作品として展示 ＋ 体験者の声（枠）
+============================================================ */
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-top:48px}
+.fact .num-row{display:flex;align-items:baseline;gap:6px}
+.fact .num{font-family:'Cormorant Garamond',serif;font-size:clamp(58px,9vw,84px);color:var(--ivory);font-weight:400;line-height:1.1}
+.fact .unit{font-family:'Shippori Mincho',serif;font-size:17px;color:var(--gold);letter-spacing:.1em}
+.fact b{display:block;font-family:'Shippori Mincho',serif;font-size:14.5px;font-weight:500;letter-spacing:.14em;margin:12px 0 14px}
+.fact span.desc{color:var(--sub);font-size:13.5px;display:block;border-top:1px solid var(--hair2);padding-top:16px;line-height:2.1}
+
+.voices{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:64px}
+.voice{border:1px solid var(--hair2);padding:26px 22px;background:rgba(9,11,22,.4);position:relative}
+.voice .vq{font-family:'Shippori Mincho',serif;font-size:13.5px;line-height:2.15;letter-spacing:.06em}
+.voice .vwho{margin-top:16px;padding-top:12px;border-top:1px solid var(--hair2);color:var(--sub);font-size:10.5px;letter-spacing:.2em}
+.vnote{font-size:10.5px;color:var(--sub);opacity:.65;margin-top:16px;letter-spacing:.08em}
+
+/* ============================================================
+   ⑥ オファー：5 NIGHTS RESET を作品として一枚に
+============================================================ */
+.offer{border:1px solid var(--hair);background:rgba(6,7,15,.5);padding:54px 48px;position:relative;margin-top:56px}
+.offer::after{content:"";position:absolute;inset:7px;border:1px solid var(--hair2);pointer-events:none}
+.offer .otag{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:12px;color:var(--gold);letter-spacing:.42em;margin-bottom:14px}
+.offer h3{font-size:clamp(19px,3.6vw,24px);line-height:1.95;font-weight:500}
+.oprice-row{display:flex;align-items:baseline;gap:18px;margin-top:24px;flex-wrap:wrap}
+.oprice{font-family:'Cormorant Garamond',serif;font-size:clamp(40px,7vw,56px);color:var(--ivory);line-height:1.1}
+.oper{color:var(--sub);font-size:12px;letter-spacing:.12em}
+.olist{list-style:none;margin:38px 0 6px;border-top:1px solid var(--hair)}
+.olist li{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:17px 4px;border-bottom:1px solid var(--hair2)}
+.olist li p{font-size:14px;font-family:'Shippori Mincho',serif;letter-spacing:.08em}
+.olist li .en{font-size:11px;color:var(--gold);letter-spacing:.22em;flex:none}
+.obtns{display:flex;flex-direction:column;align-items:center;margin-top:42px;text-align:center;position:relative;z-index:1}
+.obtns .cta-note{margin-top:14px;margin-bottom:22px}
+
+/* ============================================================
+   ⑦ プロフィール ＋ 個別相談（プレミアム導線）
+============================================================ */
+.profile{display:flex;gap:48px;align-items:flex-start;margin-top:48px}
+.face{flex:none;width:170px;height:212px;border:1px solid var(--hair);background:var(--ink2);display:flex;align-items:center;justify-content:center;color:var(--sub);font-size:11px;letter-spacing:.2em;position:relative}
+.face::after{content:"";position:absolute;inset:6px;border:1px solid var(--hair2)}
+.profile h3{font-size:20px;margin-bottom:6px;font-weight:500}
+.profile .role{color:var(--gold);font-size:12px;letter-spacing:.3em;margin-bottom:22px}
+.profile p{color:var(--sub);font-size:14.5px}
+
+.consult{margin-top:64px;border:1px solid var(--hair);padding:40px 36px;display:flex;align-items:center;justify-content:space-between;gap:28px;position:relative;background:rgba(9,11,22,.4)}
+.consult::after{content:"";position:absolute;inset:6px;border:1px solid var(--hair2);pointer-events:none}
+.consult h4{font-family:'Shippori Mincho',serif;font-size:17px;font-weight:500;letter-spacing:.14em;margin-bottom:10px}
+.consult h4 .en{font-size:10px;color:var(--gold);letter-spacing:.34em;margin-left:12px;font-style:italic}
+.consult p{color:var(--sub);font-size:13.5px}
+.cright{flex:none;text-align:center;display:flex;flex-direction:column;gap:14px;align-items:center;position:relative;z-index:1}
+.cprice{font-family:'Cormorant Garamond',serif;font-size:26px;color:var(--gold);letter-spacing:.08em}
+
+/* ============================================================
+   ⑧ FAQ
+============================================================ */
+details{border-bottom:1px solid var(--hair2);padding:26px 4px}
+summary{cursor:pointer;font-size:15px;font-weight:400;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;font-family:'Shippori Mincho',serif;letter-spacing:.08em}
+summary::after{content:"＋";color:var(--gold);font-size:16px;flex:none}
+details[open] summary::after{content:"−"}
+details p{color:var(--sub);font-size:14px;padding-top:16px}
+details a{color:var(--gold)}
+
+/* ============================================================
+   ⑨ 朝：磁器のような夜明け ＋ LINE第二導線
+============================================================ */
+.final{text-align:center;padding:170px 28px 130px;color:var(--dawn-ink)}
+.sunline{width:200px;margin:0 auto 52px;position:relative;height:60px}
+.sunline::before{content:"";position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:110px;height:55px;border-radius:110px 110px 0 0;border:1px solid rgba(74,56,38,.55);border-bottom:none}
+.sunline::after{content:"";position:absolute;left:-30px;right:-30px;bottom:0;height:1px;background:linear-gradient(90deg,transparent,rgba(74,56,38,.5),transparent)}
+.final h2{color:var(--dawn-ink)}
+.final .lead{color:#7A5F42;margin-bottom:54px}
+.final .cta{background:#12142E;color:#F3E7D2}
+.final .cta::after{border-color:rgba(243,231,210,.25)}
+.final .cta:hover{background:#1B1E42}
+.final .cta-note{color:#8F7150}
+
+.linecard{margin:76px auto 0;max-width:480px;padding-top:44px;border-top:1px solid rgba(74,56,38,.3)}
+.linecard .lp1{font-family:'Shippori Mincho',serif;font-size:15px;color:var(--dawn-ink);letter-spacing:.1em;margin-bottom:8px}
+.linecard .lp2{font-size:12.5px;color:#7A5F42;margin-bottom:24px}
+.line-btn{display:inline-block;border:1px solid rgba(74,56,38,.5);color:#4A3826;padding:13px 36px;font-size:12px;letter-spacing:.24em;text-decoration:none;font-family:'Shippori Mincho',serif;transition:all .3s}
+.line-btn:hover{background:rgba(74,56,38,.08)}
+
+footer{padding:0 28px 150px;text-align:center;color:var(--dawn-ink)}
+footer .fmark{font-family:'Cormorant Garamond',serif;font-size:13px;letter-spacing:.6em;color:#7A5F42;margin-bottom:34px}
+footer nav{display:flex;gap:30px;justify-content:center;flex-wrap:wrap;margin-bottom:24px}
+footer a{color:#7A5F42;font-size:12.5px;text-decoration:none;letter-spacing:.1em}
+footer .op{color:#8F7150;font-size:11.5px;margin-bottom:10px}
+footer small{color:#A8886A;font-size:10.5px;letter-spacing:.2em}
+
+#sticky{position:fixed;left:0;right:0;bottom:0;z-index:55;padding:14px 16px calc(14px + env(safe-area-inset-bottom));background:rgba(6,7,15,.92);backdrop-filter:blur(10px);border-top:1px solid var(--hair);text-align:center;transform:translateY(120%);transition:transform .5s}
+#sticky.show{transform:none}
+#sticky .cta{padding:14px 36px;font-size:13px;letter-spacing:.22em}
+
+@media(max-width:760px){
+  section{padding:88px 22px}
+  #frame{inset:8px}
+  .hero-grid{grid-template-columns:1fr;gap:52px;padding:120px 0 100px}
+  .hero-right{order:-1;justify-content:center;gap:28px}
+  .v-title{height:min(44vh,360px);font-size:clamp(24px,7.4vw,34px)}
+  .moonart{width:140px;height:140px}
+  .types{grid-template-columns:repeat(2,1fr)}
+  .facts{grid-template-columns:1fr;gap:44px}
+  .voices{grid-template-columns:1fr}
+  .offer{padding:42px 24px}
+  .consult{flex-direction:column;text-align:center}
+  .profile{flex-direction:column;align-items:center;text-align:center}
+}
+</style>
+</head>
+<body>
+<div id="frame" aria-hidden="true"></div>
+<div id="grain" aria-hidden="true"></div>
+
+<div id="progressWrap" aria-hidden="true">
+  <span class="plabel">セルフチェック進捗</span>
+  <div class="ptrack"><div class="pfill" id="pfill"></div></div>
+  <span class="pcount" id="pcount">0 / 12</span>
+</div>
+
+<!-- ① 宵 -->
+<header class="hero">
+  <div class="stars" id="stars"></div>
+  <div class="brand"><span class="b1 en">REWIRE SLEEP LAB</span><span class="b2">睡眠改善サポート</span></div>
+
+  <div class="hero-grid">
+    <div class="hero-left">
+      <p class="hero-sub">睡眠時間は足りているのに、<br>疲れが取れないあなたへ。</p>
+      <div class="q0">
+        <p class="qtag en">Question 0</p>
+        <h3>昨夜、ぐっすり眠れましたか？</h3>
+        <div class="btns">
+          <button class="qbtn" data-q0="yes">はい</button>
+          <button class="qbtn" data-q0="no">いいえ</button>
+        </div>
+        <div class="after" id="q0after">
+          <p id="q0msg"></p>
+          <a class="cta cta-tool" id="cta-hero" data-cta="hero" href="#">続きをチェック</a>
+          <p class="handoff">※このページでの回答は、無料セルフチェックにそのまま引き継がれます</p>
+        </div>
+      </div>
+      <p class="hero-trust">累計<b>100万DL</b>睡眠アプリ「Somnus」独占コンサルティング契約</p>
+    </div>
+    <div class="hero-right">
+      <h1 class="v-title">脳の回路を、<br>眠りで書き換える。</h1>
+      <div class="moonart" id="moon" aria-hidden="true">
+        <svg viewBox="0 0 200 200" fill="none">
+          <circle cx="100" cy="100" r="86" stroke="#C9AF7B" stroke-width="1" opacity=".9"/>
+          <circle cx="100" cy="100" r="96" stroke="#C9AF7B" stroke-width=".5" opacity=".3"/>
+          <path d="M 128 24 A 86 86 0 0 1 128 176 A 110 110 0 0 0 128 24 Z" fill="#C9AF7B" opacity=".85"/>
+          <circle cx="74" cy="78" r="7" stroke="#C9AF7B" stroke-width=".6" opacity=".45"/>
+          <circle cx="92" cy="126" r="10" stroke="#C9AF7B" stroke-width=".6" opacity=".35"/>
+          <circle cx="62" cy="112" r="4" stroke="#C9AF7B" stroke-width=".6" opacity=".4"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+  <div class="scrollcue">夜がふけていく</div>
+</header>
+
+<!-- ② 宵 21:00 -->
+<section>
+  <div class="inner rv">
+    <div class="stage"><span class="no en">N° 1</span><span class="k">宵</span><span class="rule"></span><span class="time en">21:00</span></div>
+    <h2>こんな朝を、繰り返していませんか。</h2>
+    <p class="tapnote">— 当てはまるものをお選びください —</p>
+    <div class="regis">
+      <div class="reg" data-sym="tired"><span class="rnum en">i</span><p>毎朝なんとなく、疲れが残っている</p><span class="mark">✓</span></div>
+      <div class="reg" data-sym="snore"><span class="rnum en">ii</span><p>イビキが、気になり始めた</p><span class="mark">✓</span></div>
+      <div class="reg" data-sym="nochange"><span class="rnum en">iii</span><p>睡眠を計測しているのに、改善実感がない</p><span class="mark">✓</span></div>
+    </div>
+    <p id="symMsg">1つでも当てはまるなら、<b>原因は意外な場所にあるかもしれません。</b></p>
+  </div>
+</section>
+
+<!-- ③ 夜半 0:00 -->
+<section>
+  <div class="inner center rv">
+    <div class="stage"><span class="no en">N° 2</span><span class="k">夜半</span><span class="rule"></span><span class="time en">0:00</span></div>
+    <h2>眠れないのは、意志の弱さでも<br>寝具のせいでもない。</h2>
+    <p class="lead">原因は「脳の使い方のクセ」。人の眠りには4つの睡眠脳タイプがあります。<br>気になる札を、1枚だけめくれます。</p>
+    <div class="types">
+      <div class="type" data-t="0"><div class="fA"><span class="rnum en">I</span><div class="q">？</div></div><div class="fB"><p>頭の中の会議が、<br>消灯後も終わらない夜。</p><em>続きはチェックで</em></div></div>
+      <div class="type" data-t="1"><div class="fA"><span class="rnum en">II</span><div class="q">？</div></div><div class="fB"><p>「いつもと違う」が、<br>気になって眠れない夜。</p><em>続きはチェックで</em></div></div>
+      <div class="type" data-t="2"><div class="fA"><span class="rnum en">III</span><div class="q">？</div></div><div class="fB"><p>まだ眠りたくない、と<br>夜にエンジンがかかる。</p><em>続きはチェックで</em></div></div>
+      <div class="type" data-t="3"><div class="fA"><span class="rnum en">IV</span><div class="q">？</div></div><div class="fB"><p>今日の会話が、<br>胸の中で繰り返される夜。</p><em>続きはチェックで</em></div></div>
+    </div>
+    <p id="typeMsg">あなたは、どのタイプでしょうか。</p>
+    <a class="cta cta-tool cta-sync" id="cta-brain" data-cta="brain" href="#">無料セルフチェック</a>
+    <span class="cta-note">登録不要・約3分</span>
+  </div>
+</section>
+
+<!-- ④ 深夜 2:00 -->
+<section>
+  <div class="inner rv">
+    <div class="stage"><span class="no en">N° 3</span><span class="k">深夜</span><span class="rule"></span><span class="time en">2:00</span></div>
+    <h2>「眠れた」までの、3つの夜。</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="ph you">いまの<br>あなた</div>
+        <div><p class="youline" id="youline">セルフチェックは<b>まだ始まっていません</b>。</p></div>
+      </div>
+      <div class="step">
+        <div class="ph new" aria-hidden="true"></div>
+        <div><h3>無料セルフチェック<span class="price en">¥0 — 3 min.</span></h3>
+        <p>あなたの睡眠リスクを6つの軸で可視化。まずは現在地を知ることから。</p></div>
+      </div>
+      <div class="step">
+        <div class="ph half" aria-hidden="true"></div>
+        <div><h3>5 NIGHTS RESET<span class="price en">¥1,980</span></h3>
+        <p>月曜に始めて、金曜の夜に「眠れた」を体感する5日間プログラム。</p></div>
+      </div>
+      <div class="step">
+        <div class="ph full" aria-hidden="true"></div>
+        <div><h3>メンバーシップ<span class="price en">¥1,980〜 / month</span></h3>
+        <p>脳タイプ×蓄積データで、「自分専用の眠り方」を設計していく継続サポート。</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ⑤ 未明 3:00 実績＋声 -->
+<section>
+  <div class="inner rv">
+    <div class="stage"><span class="no en">N° 4</span><span class="k">未明</span><span class="rule"></span><span class="time en">3:00</span></div>
+    <h2>データと実績に、根ざしています。</h2>
+    <div class="facts">
+      <div class="fact">
+        <div class="num-row"><span class="num en" data-to="100">0</span><span class="unit">万DL</span></div>
+        <b>睡眠アプリ「Somnus」</b>
+        <span class="desc">アプリ内 独占コンサルティング契約のもと、睡眠改善サポートを提供しています。</span>
+      </div>
+      <div class="fact">
+        <div class="num-row"><span class="num en" data-to="15">0</span><span class="unit">兆円</span></div>
+        <b>日本の睡眠損失（年間）</b>
+        <span class="desc">睡眠不足による経済損失は年間約15兆円にのぼると言われています。眠りは、社会全体の課題です。</span>
+      </div>
+    </div>
+    <!-- 体験者の声：公開前に「許諾済みの実際の声」へ差し替え必須。差し替えまで非公開にする場合はこのブロックをコメントアウト -->
+    <div class="voices">
+      <div class="voice"><p class="vq">「木曜の夜、目覚ましより先に自然に目が覚めて、驚きました。」</p><p class="vwho">30代・会社員 ※サンプル</p></div>
+      <div class="voice"><p class="vq">「イビキを指摘されなくなったのが、何より嬉しかった。」</p><p class="vwho">40代・男性 ※サンプル</p></div>
+      <div class="voice"><p class="vq">「計測アプリの数字が、初めて『意味』を持ちました。」</p><p class="vwho">30代・女性 ※サンプル</p></div>
+    </div>
+    <p class="vnote">※上記はレイアウト確認用のサンプル文です。公開時は、掲載許諾を得た実際の体験談のみを掲載します。</p>
+  </div>
+</section>
+
+<!-- ⑥ 暁 4:00 オファー -->
+<section>
+  <div class="inner rv">
+    <div class="stage"><span class="no en">N° 5</span><span class="k">暁</span><span class="rule"></span><span class="time en">4:00</span></div>
+    <h2>最初の5晩に、<br>大きな決断は要りません。</h2>
+    <p class="lead">高額な講座から始める必要はありません。まずは5晩。コーヒー4杯分の価格で、体感が変わる設計です。</p>
+    <div class="offer">
+      <p class="otag">5 NIGHTS RESET — First Program</p>
+      <h3>月曜に始めて、金曜の夜に<br>「眠れた」を体感する。</h3>
+      <div class="oprice-row"><span class="oprice">¥1,980</span><span class="oper">買い切り・追加費用なし（一晩あたり ¥396）</span></div>
+      <ul class="olist">
+        <li><p>睡眠脳タイプ診断（4タイプ＋複合型）</p><span class="en">DAY 1</span></li>
+        <li><p>あなたの型に合わせた入眠ルーティン</p><span class="en">DAY 2–4</span></li>
+        <li><p>睡眠スコアの記録と、予測との「答え合わせ」</p><span class="en">DAY 3–5</span></li>
+        <li><p>あなた専用「眠り方レシピ」の完成</p><span class="en">DAY 5</span></li>
+      </ul>
+      <div class="obtns">
+        <a class="cta cta-tool cta-sync" id="cta-offer" data-cta="offer_check" href="#">無料チェックから始める</a>
+        <span class="cta-note">チェック結果は、そのままプログラムに引き継がれます</span>
+        <a class="cta-ghost" data-cta="offer_direct" data-reset href="#">チェックを飛ばして、今夜から5晩を始める</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ⑦ 明け方 4:30 プロフィール＋個別相談 -->
+<section>
+  <div class="inner rv">
+    <div class="stage"><span class="no en">N° 6</span><span class="k">明け方</span><span class="rule"></span><span class="time en">4:30</span></div>
+    <div class="profile">
+      <div class="face">PORTRAIT<br>顔写真差し替え</div>
+      <div>
+        <h3>ゆーじ</h3>
+        <p class="role">睡眠改善コンサルタント</p>
+        <p>かつて私自身、眠れない夜を数えながら朝を迎える日々を過ごしていました。眠りが変わると、1日の景色が変わる——その体験を、同じ悩みを持つ方に届けたくてこの仕事をしています。<br><!-- 要：ゆーじさん本人の言葉に差し替え --></p>
+      </div>
+    </div>
+    <div class="consult">
+      <div>
+        <h4>個別相談<span class="en">PRIVATE SESSION</span></h4>
+        <p>チェック結果と睡眠データをもとに、1対1で「あなた専用の眠り方」を設計します。40分・オンライン。</p>
+      </div>
+      <div class="cright">
+        <span class="cprice en">¥19,800</span>
+        <a class="cta-ghost" data-cta="consult" data-consult href="#">詳細を見る</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ⑧ 明 5:00 FAQ -->
+<section>
+  <div class="inner rv">
+    <div class="stage"><span class="no en">N° 7</span><span class="k">明</span><span class="rule"></span><span class="time en">5:00</span></div>
+    <h2>よくあるご質問</h2>
+    <details><summary>まず、何から始めればいいですか？</summary><p>無料セルフチェック（約3分・登録不要）で現在地を可視化するのが最短です。結果に合わせて、5日間プログラム「5 NIGHTS RESET」をご案内します。迷ったら、チェックだけで大丈夫です。</p></details>
+    <details><summary>医療機関の受診とはどう違いますか？</summary><p>本サービスはセルフケアを支援するものであり、医療行為ではありません。体調に深刻な不安がある場合は、専門の医療機関へのご相談をおすすめしています。</p></details>
+    <details><summary>途中でやめられますか？</summary><p>5 NIGHTS RESETは買い切りのため追加費用はありません。メンバーシップはいつでも解約いただけます。</p></details>
+    <details><summary>入力したデータはどう扱われますか？</summary><p>睡眠改善サポートの目的以外には使用しません。詳しくは<a href="#">プライバシーポリシー</a>をご確認ください。</p></details>
+    <details><summary>スマホだけで完結しますか？</summary><p>はい。セルフチェックからプログラムまで、すべてスマートフォンだけでご利用いただけます。</p></details>
+    <details><summary>専門家に直接相談できますか？</summary><p>はい。個別相談（40分 ¥19,800）をご用意しています。<a href="#" data-consult id="link-consult">ご希望の方はこちら</a>。</p></details>
+  </div>
+</section>
+
+<!-- ⑨ 朝 -->
+<section class="final">
+  <div class="inner rv">
+    <div class="sunline" aria-hidden="true"></div>
+    <h2>良い朝は、良い夜から。</h2>
+    <p class="lead">睡眠負債は、放置するほど返済コストが上がります。<br>まずは3分。最短で、今夜の眠りから変わり始めます。</p>
+    <a class="cta cta-tool cta-sync" id="cta-final" data-cta="final" href="#">無料セルフチェック</a>
+    <span class="cta-note">登録不要・約3分で完了</span>
+    <div class="linecard">
+      <p class="lp1">今夜は、まだ決めない——という夜でも。</p>
+      <p class="lp2">LINEで週に一度、あなたの眠りに効く「眠りの処方箋」をお届けしています。</p>
+      <a class="line-btn" data-cta="line" data-line href="#">LINEで受け取る（無料）</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p class="fmark en">REWIRE SLEEP LAB</p>
+  <nav>
+    <a href="#">法人・健康経営ご担当者様へ</a>
+    <a href="#">特定商取引法に基づく表記</a>
+    <a href="#">プライバシーポリシー</a>
+  </nav>
+  <p class="op">REWIRE SLEEP LAB は PSC 〜Pleasant Sleep Club〜 が運営するサービスです</p>
+  <small>© 2026 REWIRE SLEEP LAB</small>
+</footer>
+
+<div id="sticky"><a class="cta cta-tool cta-sync" id="cta-sticky" data-cta="sticky" href="#">無料セルフチェック（3分）</a></div>
+
+<script>
+/* ===== 行動設計はv4から完全維持。追加＝リンク配線＋計測フック ===== */
+const TOOL_URL   = "#"; // 【要記入】無料診断ツール公開URL（正本デプロイ後に差し替え）
+const RESET_URL  = "https://deft-peony-203133.netlify.app"; // 5 NIGHTS RESET 本番
+const LINE_URL   = "#"; // 【要記入】LINE公式アカウントURL
+const CONSULT_URL= "#"; // 【要記入】個別相談の案内URL（LINE可）
+
+const state = { q0:null, syms:[] };
+const TOTAL = 12;
+let answered = 0;
+
+/* 計測：PostHog / GA4 が読み込まれていれば送信（未導入でもエラーなし） */
+function track(ev, params){
+  try{
+    if(window.posthog) posthog.capture(ev, params);
+    if(window.gtag) gtag('event', ev, params);
+  }catch(e){}
+}
+
+function progress(){
+  const pct = Math.min(100, Math.round(answered/TOTAL*100));
+  document.getElementById('pfill').style.width = pct + '%';
+  document.getElementById('pcount').textContent = answered + ' / ' + TOTAL;
+  if(answered>0) document.getElementById('progressWrap').classList.add('show');
+}
+function buildHref(){
+  const p = new URLSearchParams();
+  if(state.q0) p.set('q0', state.q0);
+  if(state.syms.length) p.set('sym', state.syms.join(','));
+  const href = TOOL_URL + (p.toString() ? '?' + p.toString() : '');
+  document.querySelectorAll('.cta-tool').forEach(a => a.setAttribute('href', href));
+}
+function syncCtaLabel(){
+  if(answered === 0) return;
+  const remain = TOTAL - answered;
+  document.querySelectorAll('.cta-sync').forEach(a => a.textContent = '続きをチェック（残り' + remain + '問）');
+}
+
+/* 固定リンクの配線 */
+document.querySelectorAll('[data-reset]').forEach(a => a.setAttribute('href', RESET_URL + '?from=hp'));
+document.querySelectorAll('[data-line]').forEach(a => a.setAttribute('href', LINE_URL));
+document.querySelectorAll('[data-consult]').forEach(a => a.setAttribute('href', CONSULT_URL));
+
+/* CTAクリック計測 */
+document.querySelectorAll('[data-cta]').forEach(a => {
+  a.addEventListener('click', () => track('cta_click', { cta: a.dataset.cta, answered }));
+});
+
+document.querySelectorAll('[data-q0]').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    document.querySelectorAll('[data-q0]').forEach(b=>b.classList.remove('sel'));
+    btn.classList.add('sel');
+    const first = state.q0 === null;
+    state.q0 = btn.dataset.q0;
+    if(first){ answered++; }
+    const msg = document.getElementById('q0msg');
+    if(state.q0 === 'no'){
+      msg.textContent = 'その一夜には、必ず原因があります。あと3分で、その正体を可視化できます。';
+      document.getElementById('moon').classList.add('dim');
+    }else{
+      msg.textContent = '良い眠りにも波があります。調子が良い今こそ、状態を数値で残しておきましょう。';
+      document.getElementById('moon').classList.remove('dim');
+    }
+    document.getElementById('q0after').classList.add('open');
+    document.getElementById('youline').innerHTML = 'セルフチェックが<b>始まっています（'+answered+'/'+TOTAL+'）</b>。ここでやめると回答は保存されません。';
+    progress(); buildHref(); syncCtaLabel();
+    track('q0_answer', { answer: state.q0 });
+  });
+});
+
+const symMsgs = {
+  1:'その悩み、<b>放置すると慢性化しやすい</b>タイプのサインかもしれません。',
+  2:'2つ該当。<b>複数のサインが重なっている</b>状態です。原因の特定を急ぎましょう。',
+  3:'3つ該当。<b>睡眠の土台から見直すタイミング</b>です。'
+};
+document.querySelectorAll('.reg').forEach(c=>{
+  c.addEventListener('click', ()=>{
+    c.classList.toggle('sel');
+    const prev = state.syms.length;
+    state.syms = [...document.querySelectorAll('.reg.sel')].map(x=>x.dataset.sym);
+    if(prev === 0 && state.syms.length > 0){ answered++; }
+    if(prev > 0 && state.syms.length === 0){ answered--; }
+    const m = document.getElementById('symMsg');
+    m.innerHTML = state.syms.length ? symMsgs[state.syms.length] : '1つでも当てはまるなら、<b>原因は意外な場所にあるかもしれません。</b>';
+    progress(); buildHref(); syncCtaLabel();
+    track('sym_toggle', { count: state.syms.length });
+  });
+});
+
+let flipped = false;
+document.querySelectorAll('.type').forEach(t=>{
+  t.addEventListener('click', ()=>{
+    const msg = document.getElementById('typeMsg');
+    if(t.classList.contains('flip')) return;
+    if(flipped){
+      msg.innerHTML = 'めくれるのは1枚だけ。<b>残り3タイプはセルフチェックで解放されます。</b>';
+      return;
+    }
+    t.classList.add('flip');
+    flipped = true;
+    msg.innerHTML = 'もし心当たりがあるなら——<b>チェックであなたのタイプが判定できます。</b>';
+    track('type_flip', { type: t.dataset.t });
+  });
+});
+
+const io = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('on'); io.unobserve(e.target);} }),{threshold:.15});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const nio = new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting) return;
+  const el = e.target, to = +el.dataset.to;
+  nio.unobserve(el);
+  if(reduced){ el.textContent = to; return; }
+  const t0 = performance.now();
+  (function tick(t){ const k = Math.min(1,(t-t0)/1600); el.textContent = Math.round(to*(1-Math.pow(1-k,3))); if(k<1) requestAnimationFrame(tick); })(t0);
+}),{threshold:.6});
+document.querySelectorAll('.num').forEach(el=>nio.observe(el));
+
+addEventListener('scroll', ()=>{
+  const past = scrollY > innerHeight*0.9;
+  document.getElementById('sticky').classList.toggle('show', past);
+  if(scrollY>10 && answered>0) document.getElementById('progressWrap').classList.add('show');
+},{passive:true});
+
+const wrap=document.getElementById('stars');
+for(let i=0;i<45;i++){const s=document.createElement('i');s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.animationDelay=(Math.random()*6)+'s';wrap.appendChild(s);}
+
+/* 公開時：PostHog（診断ツールと同一プロジェクト推奨）または GA4 のスニペットをここに追加。
+   track() が自動でイベントを送信します：
+   q0_answer / sym_toggle / type_flip / cta_click(cta名, 回答数) */
+</script>
+</body>
+</html>
