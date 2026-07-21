@@ -519,8 +519,8 @@ footer small{color:#A8886A;font-size:10.5px;letter-spacing:.2em}
 /* ===== 行動設計はv4から完全維持。追加＝リンク配線＋計測フック ===== */
 const TOOL_URL   = "https://check.psc-sleep.jp"; // 無料診断ツール（正本）
 const RESET_URL  = "https://reset.psc-sleep.jp"; // 5 NIGHTS RESET 本番（独自ドメイン）
-const LINE_URL   = "#"; // 【要記入】LINE公式アカウントURL
-const CONSULT_URL= "#"; // 【要記入】個別相談の案内URL（LINE可）
+const LINE_URL   = "https://lin.ee/x72M2yy"; // LINE公式アカウント（診断ツールと同一）
+const CONSULT_URL= "https://lin.ee/x72M2yy"; // 個別相談の受付（当面はLINE経由）
 
 const state = { q0:null, syms:[] };
 const TOTAL = 12;
@@ -557,6 +557,7 @@ function syncCtaLabel(){
 document.querySelectorAll('[data-reset]').forEach(a => a.setAttribute('href', RESET_URL + '?from=hp'));
 document.querySelectorAll('[data-line]').forEach(a => a.setAttribute('href', LINE_URL));
 document.querySelectorAll('[data-consult]').forEach(a => a.setAttribute('href', CONSULT_URL));
+buildHref(); // 初期表示時に診断URLを設定（未回答でも無料チェックへ遷移できるように）
 
 /* CTAクリック計測 */
 document.querySelectorAll('[data-cta]').forEach(a => {
