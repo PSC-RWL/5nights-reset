@@ -2570,7 +2570,7 @@ input[type="range"]::-moz-range-thumb {
 <!-- ========== Plan Details Modal ========== -->
 <div class="modal-overlay" id="planDetailsModal">
   <div class="modal-card" style="max-height:88vh; overflow-y:auto;">
-    <div class="modal-title">プランの詳細</div>
+    <div class="modal-title">メンバーシップ（近日公開）</div>
     <div class="modal-body">
       <p style="margin-bottom:16px;">5 NIGHTS RESET のその先は、3つのプランから選べます。あなたの「どこまで変えたいか」に合わせてお選びください。</p>
       <div id="planDetailsList"></div>
@@ -4298,7 +4298,7 @@ function showPlanDetails() {
   phCapture('plan_modal_open');
   const list = document.getElementById('planDetailsList');
   list.innerHTML = D5_PLANS.map(p => {
-    const ctaLabel = p.note ? '先行エントリー（20名限定）' : 'このプランで先行案内を受け取る';
+    const ctaLabel = '最新情報をLINEで受け取る';
     const ctaStyle = p.recommended
       ? 'background:linear-gradient(135deg,var(--accent-moon),var(--accent-gold)); color:var(--bg-deep); border:none;'
       : 'background:transparent; color:var(--accent-moon); border:1px solid rgba(240,199,96,0.4);';
@@ -4309,7 +4309,7 @@ function showPlanDetails() {
         ${p.tag ? `<span style="font-size:0.68rem; color:var(--accent-moon); background:rgba(240,199,96,0.12); border:1px solid rgba(240,199,96,0.3); padding:2px 8px; border-radius:999px; white-space:nowrap;">${p.tag}</span>` : ''}
         ${p.note ? `<span style="font-size:0.68rem; color:var(--text-muted); background:rgba(255,255,255,0.05); border:1px solid var(--border); padding:2px 8px; border-radius:999px; white-space:nowrap;">${p.note}</span>` : ''}
       </div>
-      <div style="margin-bottom:8px;"><span style="font-size:1.3rem; font-weight:600; color:var(--accent-moon);">${p.price}</span><span style="font-size:0.8rem; color:var(--text-muted);">${p.unit}</span></div>
+      <div style="margin-bottom:8px;"><span style="font-size:0.7rem; font-weight:600; color:var(--accent-purple); letter-spacing:0.14em;">▶ COMING SOON</span></div>
       <div style="font-size:0.82rem; color:var(--text-secondary); line-height:1.6; margin-bottom:10px;">${p.desc}</div>
       <ul style="list-style:none; padding:0; margin:0 0 14px;">
         ${p.features.map(f => `<li style="font-size:0.82rem; color:var(--text-secondary); line-height:1.7; padding-left:18px; position:relative;"><span style="position:absolute; left:0; color:var(--success);">✓</span>${f}</li>`).join('')}
@@ -6157,14 +6157,18 @@ function renderClosingB() {
     <button class="btn-primary" onclick="phCtaNav('stripe','${STRIPE_SUBSCRIBE_URL}')">メンバーシップに申し込む（${D5_PRICE}/月）</button>`;
   } else {
     const notify = hasBeta
-      ? `<div style="text-align:center; margin-top:16px;"><button class="btn-primary" onclick="phCtaNav('line','${BETA_CTA_URL}')">公開時にLINEでお知らせを受け取る</button><div style="font-size:0.72rem; color:var(--text-muted); margin-top:8px;">先行案内・特典の情報を、いち早くお届けします</div></div>`
+      ? `<div style="text-align:center; margin-top:18px;">
+           <button class="btn-primary" onclick="phCtaNav('line','${BETA_CTA_URL}')">最新情報をLINEで受け取る（無料）</button>
+           <div style="font-size:0.74rem; color:var(--text-secondary); margin-top:10px; line-height:1.7;">告知はHP・アプリでも行いますが、<strong style="color:var(--accent-moon);">公開日・先行特典・限定枠の最新情報はLINEが最速</strong>です。<br>登録がまだの方は、公開の瞬間をいちばんに。</div>
+         </div>`
       : '';
     membershipBlock = `
     <div class="complete-section">
-      <div style="text-align:center; padding:28px 20px; background:linear-gradient(135deg, var(--bg-card) 0%, rgba(167,139,250,0.08) 100%); border:1px solid rgba(167,139,250,0.28); border-radius:var(--radius);">
+      <div style="text-align:center; padding:30px 20px; background:linear-gradient(135deg, var(--bg-card) 0%, rgba(167,139,250,0.08) 100%); border:1px solid rgba(167,139,250,0.28); border-radius:var(--radius);">
         <div style="font-size:0.72rem; letter-spacing:0.2em; color:var(--accent-purple); font-weight:600; margin-bottom:10px;">MEMBERSHIP</div>
-        <div class="title-en" style="font-size:1.7rem; color:var(--text-primary); margin-bottom:14px;">Coming Soon</div>
-        <div style="font-size:0.85rem; color:var(--text-secondary); line-height:1.9;">「自分専用の眠り方」を設計していく継続メンバーシップを、いま準備しています。<br>5日間のデータと脳タイプを引き継いで、残り70%の眠りへ。<br><span style="color:var(--accent-moon);">公開まで、もう少しだけお待ちください。</span></div>
+        <div class="title-en" style="font-size:1.8rem; color:var(--text-primary); margin-bottom:14px;">Coming Soon</div>
+        <div style="font-size:0.92rem; color:var(--text-primary); font-weight:600; line-height:1.8; margin-bottom:10px;">眠りは、5日間で終わらない。</div>
+        <div style="font-size:0.85rem; color:var(--text-secondary); line-height:1.9;">あなたの脳タイプと5日間のデータを引き継いで、<br>「自分専用の眠り方」を毎晩アップデートし続ける——<br>その継続プログラムを、いま静かに設計しています。</div>
       </div>
       ${notify}
     </div>`;
