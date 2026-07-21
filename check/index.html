@@ -1066,7 +1066,7 @@
     var GAS_URL = 'https://script.google.com/macros/s/AKfycbzO80lS_Q3n_bRCwNGkY0Tpyi5GTKbPe2MkjIisTUWBFrm-p0d69lau_842f6YhhGMrwg/exec';
     // ▲▲▲ 設定しないとデータ収集されません ▲▲▲
     var LINE_URL = 'https://lin.ee/x72M2yy';
-    var RESET_URL = 'https://reset.psc-sleep.jp'; // 5 NIGHTS RESET（¥1,980）
+    var RESET_URL = 'https://buy.stripe.com/9B600j3EefT52tx49E0Jq00'; // 5 NIGHTS RESET 決済リンク（Stripe買い切り¥1,980）→ 完了後 reset.psc-sleep.jp?paid=1
 
     // ===== TRACKING =====
     var diagnosticId = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : 'did-' + Date.now() + '-' + Math.random().toString(36).substr(2, 9);
@@ -1730,7 +1730,7 @@
       sendToGAS(clickData);
       // PostHog: 5 NIGHTS RESETボタンのクリック
       phCapture('cta_reset_click', { src: trafficSource });
-      var resetParams = '?src=check&did=' + encodeURIComponent(diagnosticId) + '&type=' + encodeURIComponent(isLowScore ? 'low_score' : userType);
+      var resetParams = '?client_reference_id=' + encodeURIComponent('check-' + (isLowScore ? 'low_score' : userType) + '-' + diagnosticId);
       window.open(RESET_URL + resetParams, '_blank');
     }
 
