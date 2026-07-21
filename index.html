@@ -6147,15 +6147,27 @@ ${impLine}
 function renderClosingB() {
   const hasStripe = STRIPE_SUBSCRIBE_URL && STRIPE_SUBSCRIBE_URL.length > 0;
   const hasBeta = BETA_CTA_URL && BETA_CTA_URL.length > 0;
-  let ctaHtml;
+  // サブスク公開後（STRIPE_SUBSCRIBE_URL設定時）は本申込、未設定の間は Coming Soon ティザー（期待醸成）
+  let membershipBlock;
   if (hasStripe) {
-    ctaHtml = `<button class="btn-primary" onclick="phCtaNav('stripe','${STRIPE_SUBSCRIBE_URL}')">メンバーシップに申し込む（${D5_PRICE}/月）</button>`;
-  } else if (hasBeta) {
-    ctaHtml = `<button class="btn-primary" onclick="phCtaNav('line','${BETA_CTA_URL}')">先行案内を受け取る</button>
-         <div style="text-align:center; font-size:0.72rem; color:var(--text-muted); margin-top:10px;">正式受付の前に、先行案内をLINEでお届けします</div>`;
+    membershipBlock = `
+    <div class="complete-section">
+      <div class="plan-benefit"><strong style="color:var(--accent-purple);">⏱ 7日以内の加入特典</strong><br>${D5_PLAN_B_BENEFIT.replace('7日以内の加入特典：','')}</div>
+    </div>
+    <button class="btn-primary" onclick="phCtaNav('stripe','${STRIPE_SUBSCRIBE_URL}')">メンバーシップに申し込む（${D5_PRICE}/月）</button>`;
   } else {
-    ctaHtml = `<button class="btn-primary" onclick="alert('先行案内の受付は準備中です。\\nBETA_CTA_URL（LINE公式アカウント）を設定してください。')">先行案内を受け取る</button>
-         <div style="text-align:center; font-size:0.72rem; color:var(--text-muted); margin-top:10px;">※ β運用：先行案内の導線は準備中です</div>`;
+    const notify = hasBeta
+      ? `<div style="text-align:center; margin-top:16px;"><button class="btn-primary" onclick="phCtaNav('line','${BETA_CTA_URL}')">公開時にLINEでお知らせを受け取る</button><div style="font-size:0.72rem; color:var(--text-muted); margin-top:8px;">先行案内・特典の情報を、いち早くお届けします</div></div>`
+      : '';
+    membershipBlock = `
+    <div class="complete-section">
+      <div style="text-align:center; padding:28px 20px; background:linear-gradient(135deg, var(--bg-card) 0%, rgba(167,139,250,0.08) 100%); border:1px solid rgba(167,139,250,0.28); border-radius:var(--radius);">
+        <div style="font-size:0.72rem; letter-spacing:0.2em; color:var(--accent-purple); font-weight:600; margin-bottom:10px;">MEMBERSHIP</div>
+        <div class="title-en" style="font-size:1.7rem; color:var(--text-primary); margin-bottom:14px;">Coming Soon</div>
+        <div style="font-size:0.85rem; color:var(--text-secondary); line-height:1.9;">「自分専用の眠り方」を設計していく継続メンバーシップを、いま準備しています。<br>5日間のデータと脳タイプを引き継いで、残り70%の眠りへ。<br><span style="color:var(--accent-moon);">公開まで、もう少しだけお待ちください。</span></div>
+      </div>
+      ${notify}
+    </div>`;
   }
   document.getElementById('d5ClosingContent').innerHTML = `
     <div class="spacer-l"></div>
@@ -6179,10 +6191,7 @@ function renderClosingB() {
         </div>
       </div>
     </div>
-    <div class="complete-section">
-      <div class="plan-benefit"><strong style="color:var(--accent-purple);">⏱ 7日以内の加入特典</strong><br>${D5_PLAN_B_BENEFIT.replace('7日以内の加入特典：','')}</div>
-    </div>
-    ${ctaHtml}
+    ${membershipBlock}
     <div style="height:60px;"></div>`;
   showScreen('d5step7');
   if (d5CountdownTimer) { clearInterval(d5CountdownTimer); d5CountdownTimer = null; }
