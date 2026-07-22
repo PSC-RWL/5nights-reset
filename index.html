@@ -5595,6 +5595,7 @@ function startDay5FromComplete() { location.reload(); }
 const D5_PRICE = '¥3,980';
 const STRIPE_SUBSCRIBE_URL = ''; // TODO: paste Stripe Payment Link (subscription) here before release
 const BETA_CTA_URL = 'https://lin.ee/xvuB4j3'; // LINE公式アカウント（β運用の先行案内導線）. STRIPE_SUBSCRIBE_URL が空の間のフォールバック先
+const FEEDBACK_FORM_URL = ''; // 【要記入】感想募集GoogleフォームのURL（性別・年代・感想＋掲載可否＋無料カウンセリング希望）。回答はGoogleスプレッドシートに自動収集。空の間はDay5の感想ボタン非表示
 
 const D5_PLAN_B = [
   '5日間の全データを引き継ぎ',
@@ -6031,6 +6032,10 @@ function renderClosingA() {
     </div>`;
   }
 
+  const feedbackBlock = (typeof FEEDBACK_FORM_URL !== 'undefined' && FEEDBACK_FORM_URL)
+    ? `<div class="complete-section"><div style="padding:22px 20px; background:linear-gradient(135deg, var(--bg-card) 0%, rgba(95,211,171,0.06) 100%); border:1px solid rgba(95,211,171,0.25); border-radius:var(--radius); text-align:center;"><div style="font-size:1.02rem; color:var(--text-primary); font-weight:600; margin-bottom:8px;">この5日間の感想を、聞かせてください</div><div style="font-size:0.82rem; color:var(--text-secondary); line-height:1.8; margin-bottom:16px;">性別・年代・かんたんな感想の3項目だけ（1〜2分）。<br>お送りいただいた方へ、<strong style="color:var(--success);">無料カウンセリング（オンライン）</strong>をプレゼントします。</div><button class="btn-primary" onclick="phCapture('feedback_click',{brain_type: phBrainType()}); window.open('${FEEDBACK_FORM_URL}','_blank');" style="background:linear-gradient(135deg,#5fd3ab,#40c8b0); color:var(--bg-deep); border:none;">感想を送る（無料カウンセリング特典つき）</button></div></div>`
+    : '';
+
   document.getElementById('d5ClosingContent').innerHTML = `
     <div class="spacer-l"></div>
     <div style="text-align:center; margin-bottom:24px;">
@@ -6080,6 +6085,8 @@ function renderClosingA() {
       <button class="btn-primary" onclick="copyD5Summary()" style="background:var(--surface); color:var(--text-primary); border:1px solid var(--border);" id="d5SaveBtn">この振り返りをコピーして保管する</button>
       <div style="font-size:0.74rem; color:var(--text-muted); line-height:1.6; margin-top:8px; text-align:center;">※「今回の悩み」と記録はこの端末に保存され、次に開いたときも表示されます</div>
     </div>
+
+    ${feedbackBlock}
 
     <div class="countdown-box">
       <div class="countdown-title">無料対面セッション特典の残り時間</div>
