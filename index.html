@@ -5595,7 +5595,8 @@ function startDay5FromComplete() { location.reload(); }
 const D5_PRICE = '¥3,980';
 const STRIPE_SUBSCRIBE_URL = ''; // TODO: paste Stripe Payment Link (subscription) here before release
 const BETA_CTA_URL = 'https://lin.ee/xvuB4j3'; // LINE公式アカウント（β運用の先行案内導線）. STRIPE_SUBSCRIBE_URL が空の間のフォールバック先
-const FEEDBACK_FORM_URL = ''; // 【要記入】感想募集GoogleフォームのURL（性別・年代・感想＋掲載可否＋無料カウンセリング希望）。回答はGoogleスプレッドシートに自動収集。空の間はDay5の感想ボタン非表示
+const FEEDBACK_FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLScRNXT8Tv6wOoXAUMlnidzLCDk3rh0Jqm0xDHYrJiWxi4WiVA/viewform'; // 【要記入】感想募集GoogleフォームのURL（性別・年代・感想＋掲載可否＋無料カウンセリング希望）。回答はGoogleスプレッドシートに自動収集。空の間はDay5の感想ボタン非表示
+const FEEDBACK_BRAIN_ENTRY = 'entry.528881297'; // 【任意】脳タイプ自動入力用のGoogleフォーム entry ID（例: entry.123456789）。空なら脳タイプは送信しない
 
 const D5_PLAN_B = [
   '5日間の全データを引き継ぎ',
@@ -6032,9 +6033,16 @@ function renderClosingA() {
     </div>`;
   }
 
-  const feedbackBlock = (typeof FEEDBACK_FORM_URL !== 'undefined' && FEEDBACK_FORM_URL)
-    ? `<div class="complete-section"><div style="padding:22px 20px; background:linear-gradient(135deg, var(--bg-card) 0%, rgba(95,211,171,0.06) 100%); border:1px solid rgba(95,211,171,0.25); border-radius:var(--radius); text-align:center;"><div style="font-size:1.02rem; color:var(--text-primary); font-weight:600; margin-bottom:8px;">この5日間の感想を、聞かせてください</div><div style="font-size:0.82rem; color:var(--text-secondary); line-height:1.8; margin-bottom:16px;">性別・年代・かんたんな感想の3項目だけ（1〜2分）。<br>お送りいただいた方の中から<strong>毎月先着10名様</strong>へ、<strong style="color:var(--success);">無料オンラインカウンセリング（20分）</strong>をプレゼント。</div><button class="btn-primary" onclick="phCapture('feedback_click',{brain_type: phBrainType()}); window.open('${FEEDBACK_FORM_URL}','_blank');" style="background:linear-gradient(135deg,#5fd3ab,#40c8b0); color:var(--bg-deep); border:none;">感想を送る（無料カウンセリング特典つき）</button></div></div>`
-    : '';
+  const feedbackBlock = (() => {
+    if (typeof FEEDBACK_FORM_URL === 'undefined' || !FEEDBACK_FORM_URL) return '';
+    let fbUrl = FEEDBACK_FORM_URL;
+    // 脳タイプ entry ID が設定されていれば、フォームに脳タイプを事前入力して開く
+    if (typeof FEEDBACK_BRAIN_ENTRY !== 'undefined' && FEEDBACK_BRAIN_ENTRY) {
+      const btName = (typeof brainDisplayName === 'function') ? brainDisplayName() : '';
+      fbUrl += (fbUrl.indexOf('?') >= 0 ? '&' : '?') + 'usp=pp_url&' + FEEDBACK_BRAIN_ENTRY + '=' + encodeURIComponent(btName);
+    }
+    return `<div class="complete-section"><div style="padding:22px 20px; background:linear-gradient(135deg, var(--bg-card) 0%, rgba(95,211,171,0.06) 100%); border:1px solid rgba(95,211,171,0.25); border-radius:var(--radius); text-align:center;"><div style="font-size:1.02rem; color:var(--text-primary); font-weight:600; margin-bottom:8px;">この5日間の感想を、聞かせてください</div><div style="font-size:0.82rem; color:var(--text-secondary); line-height:1.8; margin-bottom:16px;">性別・年代・かんたんな感想の3項目だけ（1〜2分）。<br>お送りいただいた方の中から<strong>毎月先着10名様</strong>へ、<strong style="color:var(--success);">無料オンラインカウンセリング（20分）</strong>をプレゼント。</div><button class="btn-primary" onclick="phCapture('feedback_click',{brain_type: phBrainType()}); window.open('${fbUrl}','_blank');" style="background:linear-gradient(135deg,#5fd3ab,#40c8b0); color:var(--bg-deep); border:none;">感想を送る（無料カウンセリング特典つき）</button></div></div>`;
+  })();
 
   document.getElementById('d5ClosingContent').innerHTML = `
     <div class="spacer-l"></div>
@@ -6088,20 +6096,7 @@ function renderClosingA() {
 
     ${feedbackBlock}
 
-    <div class="countdown-box">
-      <div class="countdown-title">無料対面セッション特典の残り時間</div>
-      <div class="countdown-timer" id="d5Countdown">
-        <div class="countdown-unit"><div class="countdown-num" id="cdD">--</div><div class="countdown-unit-label">日</div></div>
-        <div class="countdown-sep">:</div>
-        <div class="countdown-unit"><div class="countdown-num" id="cdH">--</div><div class="countdown-unit-label">時間</div></div>
-        <div class="countdown-sep">:</div>
-        <div class="countdown-unit"><div class="countdown-num" id="cdM">--</div><div class="countdown-unit-label">分</div></div>
-        <div class="countdown-sep">:</div>
-        <div class="countdown-unit"><div class="countdown-num" id="cdS">--</div><div class="countdown-unit-label">秒</div></div>
-      </div>
-      <div class="countdown-note">この時間内であれば、5日間のデータ完全引き継ぎ＋無料対面セッション（20分）＋詳細レポート先行アクセスが適用されます。<br><span style="color:var(--text-muted);">※7日を過ぎると、データの引き継ぎと無料対面セッションの特典は適用されません（上記の振り返りはこの端末に保存されます）。</span></div>
-    </div>
-    <button class="btn-primary" onclick="selectPlanB()">特典を使ってメンバーシップに進む</button>
+    <button class="btn-primary" onclick="selectPlanB()" style="background:transparent; color:var(--accent-purple); border:1px solid rgba(167,139,250,0.4);">メンバーシップ（近日公開）を見る</button>
     <div style="text-align:center; font-size:0.85rem; color:var(--text-secondary); line-height:1.8; margin-top:18px;">もちろん、今夜のプランはこのまま続けられます。<br>どちらを選んでも、5日間やり切ったあなたは、もう一歩を踏み出しています。おやすみなさい。</div>
     <div style="height:60px;"></div>`;
   showScreen('d5step7');
