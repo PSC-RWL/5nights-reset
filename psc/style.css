@@ -1,0 +1,95 @@
+/* PSCサイト 共通デザイン（D案「夜明け」準拠） */
+:root{
+  --ink:#05080e; --ink2:#0b1222; --gold:#f0cf8f; --gold2:#ffe6b5;
+  --ivory:#f3eee4; --sub:#b3aa98; --line:rgba(240,207,143,0.18);
+  --morning:#f7f1e6; --mink:#1d150c; --brown:#6b4310;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ink);color:var(--ivory);font-family:'Noto Sans JP',sans-serif;font-weight:400;line-height:1.9;letter-spacing:.02em}
+a{color:var(--gold);text-decoration:none}a:hover{color:var(--gold2)}
+img{max-width:100%}
+.en{font-family:'Cormorant Garamond',serif}
+.serif{font-family:'Shippori Mincho',serif}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+
+/* ヘッダー */
+.site-h{position:sticky;top:0;z-index:20;background:rgba(5,8,14,.72);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.site-h .in{max-width:1240px;margin:0 auto;padding:14px 24px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
+.logo{display:flex;align-items:baseline;gap:10px;color:var(--ivory)}
+.logo b{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:600;letter-spacing:.1em}
+.logo i{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:13px;color:var(--gold)}
+.site-h nav{display:flex;flex-wrap:wrap;gap:22px;align-items:center;font-size:14px}
+.site-h nav a{color:var(--ivory)}
+.pill{padding:10px 22px;border-radius:999px;background:var(--gold);color:var(--mink);font-weight:700;min-height:44px;display:inline-flex;align-items:center}
+.pill:hover{color:var(--mink)}
+
+/* ヒーロー帯 */
+.hero{padding:88px 0 56px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#0c1530 0%,#0b1222 100%)}
+.nmark{display:flex;align-items:center;gap:14px;font-family:'Cormorant Garamond',serif;font-size:17px;color:var(--gold);letter-spacing:.12em;margin:0 0 20px;font-style:italic}
+.nmark .l{width:40px;height:1px;background:var(--gold)}
+.hero h1{margin:0;font-family:'Shippori Mincho',serif;font-weight:800;font-size:clamp(32px,5vw,58px);line-height:1.34;letter-spacing:.02em}
+.hero .lead{margin:22px 0 0;font-size:17px;color:#e6dfd1;max-width:680px}
+
+/* セクション */
+.sec{padding:64px 0}
+.sec h2{font-family:'Shippori Mincho',serif;font-weight:700;font-size:clamp(23px,3vw,34px);line-height:1.5;margin:0 0 20px}
+.sec h3{font-family:'Shippori Mincho',serif;font-weight:700;font-size:19px;margin:28px 0 10px}
+.prose p{font-size:16px;color:#dcd6c8;margin:0 0 18px}
+.prose strong{color:var(--ivory)}
+.prose ul{margin:0 0 18px;padding-left:0;list-style:none}
+.prose li{font-size:16px;color:#dcd6c8;padding-left:22px;position:relative;margin-bottom:8px}
+.prose li::before{content:"";position:absolute;left:0;top:14px;width:8px;height:1px;background:var(--gold)}
+.card{padding:28px;border-radius:16px;background:var(--ink2);border:1px solid var(--line)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:8px}
+.card .num{font-family:'Cormorant Garamond',serif;font-size:44px;color:var(--gold);line-height:1;display:block;margin-bottom:8px}
+.card b{display:block;font-size:17px;margin-bottom:6px}
+.card span{font-size:14.5px;color:#cfc8ba}
+.muted{color:var(--sub);font-size:13px}
+
+/* 損失・リスクの強調ボックス（法人向け） */
+.riskbox{border:1px solid rgba(240,207,143,0.4);border-radius:16px;padding:30px 28px;background:linear-gradient(180deg,#0e1424 0%,#0a1020 100%)}
+.riskbox .big{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(56px,9vw,96px);line-height:1;color:transparent;-webkit-text-stroke:2px var(--gold)}
+.riskbox .big small{font-family:'Shippori Mincho',serif;-webkit-text-stroke:0;color:var(--gold);font-size:.28em}
+
+/* CTA帯 */
+.cta-band{background:linear-gradient(180deg,#3a3256 0%,#8a5a5e 60%,#d9a07a 100%);color:var(--mink);text-align:center;padding:76px 24px}
+.cta-band h2{font-family:'Shippori Mincho',serif;font-weight:800;font-size:clamp(26px,4vw,42px);margin:0;color:#2a1c0c}
+.cta-band p{margin:14px 0 26px;color:#3d2c17;font-size:16px}
+.btn-dark{display:inline-flex;align-items:center;gap:10px;padding:18px 40px;border-radius:999px;background:var(--mink);color:var(--morning);font-weight:700;min-height:44px}
+.btn-dark:hover{color:var(--morning)}
+.btn-line{display:inline-flex;align-items:center;gap:10px;padding:16px 36px;border-radius:999px;border:1px solid var(--mink);color:var(--mink);font-weight:500;min-height:44px}
+.btn-line:hover{color:var(--mink)}
+.row-c{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+
+/* フッター */
+.site-f{background:var(--ink);border-top:1px solid var(--line)}
+.site-f .in{max-width:1240px;margin:0 auto;padding:40px 24px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;font-size:13px;color:var(--sub)}
+.site-f nav{display:flex;flex-wrap:wrap;gap:12px 22px}
+
+/* 法的ページの読みやすい本文 */
+.legal{padding:56px 0 20px}
+.legal h2{font-family:'Shippori Mincho',serif;font-size:19px;color:var(--gold);margin:36px 0 10px}
+.legal p,.legal li{font-size:15px;color:#dcd6c8;line-height:2}
+.legal dl{border-top:1px solid var(--line);margin:0}
+.legal .row{display:grid;grid-template-columns:200px 1fr;gap:16px;padding:18px 4px;border-bottom:1px solid var(--line)}
+.legal dt{font-family:'Shippori Mincho',serif;color:var(--gold);font-size:15px}
+.legal dd{margin:0;font-size:15px;color:#dcd6c8}
+
+/* フォーム */
+.field{display:flex;flex-direction:column;gap:7px;margin-bottom:18px}
+.field label{font-size:14px;color:var(--ivory);font-weight:500}
+.field input,.field select,.field textarea{font:inherit;padding:13px 14px;border-radius:10px;border:1px solid var(--line);background:#0a1120;color:var(--ivory)}
+.field input:focus,.field select:focus,.field textarea:focus{outline:2px solid rgba(240,207,143,.6);border-color:transparent}
+.field textarea{min-height:150px;resize:vertical}
+.req{color:var(--gold);font-size:12px;margin-left:6px}
+.hp{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:#dcd6c8;margin:4px 0 22px}
+.submit{padding:16px 44px;border-radius:999px;background:var(--gold);color:var(--mink);font-weight:700;border:none;font:inherit;cursor:pointer;min-height:48px}
+.submit:hover{background:var(--gold2)}
+
+@media(max-width:640px){
+  .hero{padding:64px 0 40px}
+  .legal .row{grid-template-columns:1fr;gap:4px}
+  .legal dt{color:var(--gold)}
+}

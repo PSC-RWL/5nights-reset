@@ -1,0 +1,9 @@
+# 旧サイト（管理会社CMS）URL → 新サイトへ301転送
+# ※ b-brain.html / b-breath.html / s-control.html / association.html は
+#   同名の新ページが存在するため、転送不要（そのまま表示される）。
+/about.html              /company.html    301
+/menu.html               /houjin.html     301
+/service-business.html   /houjin.html     301
+/partnership-salon.html  /contact.html    301
+/item.html               /contact.html    301
+/inquiry.html            /contact.html    301
