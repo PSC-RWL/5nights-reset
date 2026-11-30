@@ -22,7 +22,7 @@ img{max-width:100%}
 .site-h nav{display:flex;flex-wrap:wrap;gap:22px;align-items:center;font-size:14px}
 .site-h nav a{color:var(--ivory)}
 .pill{padding:10px 22px;border-radius:999px;background:var(--gold);color:var(--mink);font-weight:700;min-height:44px;display:inline-flex;align-items:center}
-.pill:hover{color:var(--mink)}
+.pill:hover,.site-h nav a.pill{color:var(--mink)}
 
 /* ヒーロー帯 */
 .hero{padding:88px 0 56px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#0c1530 0%,#0b1222 100%)}
