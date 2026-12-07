@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>睡眠リスク診断 | REWIRE SLEEP LAB</title>
   <meta name="description" content="10問・3分であなたの睡眠を妨げている原因を特定。脳科学×睡眠科学に基づく6軸リスク分析で、不眠の根本原因がわかります。">
-  <meta property="og:title" content="あなたの睡眠を妨げているのは何か｜無料診断">
+  <meta property="og:title" content="あなたの睡眠を妨げているのは何か｜無料セルフチェック">
   <meta property="og:description" content="10問・3分で判明。脳科学×睡眠科学ベースの6軸リスク分析であなたの不眠タイプを特定します。">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ja_JP">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="あなたの睡眠を妨げているのは何か｜無料診断">
+  <meta name="twitter:title" content="あなたの睡眠を妨げているのは何か｜無料セルフチェック">
   <meta name="twitter:description" content="10問・3分で判明。脳科学×睡眠科学ベースの6軸リスク分析であなたの不眠タイプを特定します。">
   <meta name="robots" content="index, follow">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌙</text></svg>">
@@ -911,11 +911,11 @@
         <div class="divider"></div>
         <div class="feature-row">
           <span class="feature-icon">🎯</span>
-          <div class="feature-text">診断後、<strong>あなたのタイプ専用の改善ヒント</strong>をご案内します。</div>
+          <div class="feature-text">チェックの後、<strong>あなたのタイプ専用の改善ヒント</strong>をご案内します。</div>
         </div>
       </div>
 
-      <button class="btn-primary" onclick="startDiag()">無料診断を始める →</button>
+      <button class="btn-primary" onclick="startDiag()">無料チェックを始める →</button>
       <div style="text-align:center; margin-top:12px; font-size:12px; color:rgba(200,216,255,0.35);">
         ※ 個人情報の入力不要・登録不要
       </div>
@@ -972,7 +972,7 @@
         <div class="section-title">あなたの状態</div>
         <div class="low-score-desc">
           <p>大きなリスク要因は見つかりませんでした。日常の睡眠習慣は比較的良好です。</p>
-          <p>それでも眠れない夜があるとしたら——この診断では測れない、もっと深い要因が隠れているかもしれません。</p>
+          <p>それでも眠れない夜があるとしたら——このチェックでは測れない、もっと深い要因が隠れているかもしれません。</p>
           <p>ストレスの蓄積、脳の思考パターン、無意識の生活習慣。自覚できない要因ほど、睡眠への影響は静かに、しかし確実に大きくなります。</p>
         </div>
       </div>
@@ -1015,13 +1015,13 @@
 
       <!-- LINE CTA (v4 lock display) -->
       <div class="line-cta-section">
-        <div class="line-cta-title" id="lineCtaTitle">あなたの「<em id="lineCtaTypeName">—</em>」には<br>この診断では測れなかった要因があります</div>
+        <div class="line-cta-title" id="lineCtaTitle">あなたの「<em id="lineCtaTypeName">—</em>」には<br>このチェックでは測れなかった要因があります</div>
         <div class="line-cta-sub">10問でわかるのは、不眠の原因の表面だけ。あなたの脳が眠りを拒否する本当の理由は、もっと深い場所にあります。</div>
 
         <div class="lock-list">
           <div class="lock-item unlocked">
             <span class="lock-item-icon">✅</span>
-            <span>表面的な不眠要因（この診断で判明）</span>
+            <span>表面的な不眠要因（このチェックでわかったこと）</span>
           </div>
           <div class="lock-item locked">
             <span class="lock-item-icon">🔒</span>
@@ -1050,12 +1050,12 @@
       <div class="reset-cta-section">
         <div class="reset-cta-eyebrow">今夜から変えたい方へ</div>
         <div class="reset-cta-title">5 NIGHTS RESET</div>
-        <div class="reset-cta-sub">診断でわかった脳タイプに合わせて、月曜に始めて金曜の夜に「眠れた」を体感する5日間プログラム。</div>
+        <div class="reset-cta-sub">チェックでわかった脳タイプに合わせて、月曜に始めて金曜の夜に「眠れた」を体感する5日間プログラム。</div>
         <button class="btn-reset" onclick="goToReset()">¥1,980で5日間を始める</button>
         <div class="line-note">※ 買い切り・追加費用なし（一晩あたり ¥396）</div>
       </div>
 
-      <button class="btn-ghost" onclick="location.reload()">もう一度診断する</button>
+      <button class="btn-ghost" onclick="location.reload()">もう一度チェックする</button>
     </div>
   </div>
 
@@ -1348,7 +1348,7 @@
       var btn = document.getElementById('nextBtn');
       btn.disabled = false;
       var total = showQ8Extra ? 11 : 10;
-      btn.textContent = (curQ < total - 1) ? '次の質問へ →' : '診断結果を見る →';
+      btn.textContent = (curQ < total - 1) ? '次の質問へ →' : '結果を見る →';
     }
 
     function toggleMultiOpt(id, elem) {
@@ -1487,7 +1487,7 @@
       var typeNameEl = document.getElementById('lineCtaTypeName');
       var ctaTitleEl = document.getElementById('lineCtaTitle');
       if (isLowScore) {
-        ctaTitleEl.innerHTML = 'あなたの睡眠には<br>この診断では測れなかった要因があります';
+        ctaTitleEl.innerHTML = 'あなたの睡眠には<br>このチェックでは測れなかった要因があります';
       } else {
         typeNameEl.textContent = typeData[userType].name;
       }

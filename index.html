@@ -1554,13 +1554,13 @@ input[type="range"]::-moz-range-thumb {
   <div style="text-align:center; font-size:0.88rem; color:var(--text-secondary); line-height:1.8; padding:0 8px;">
     まずは、あなたの<br>
     <span style="color:var(--accent-moon); font-weight:500;">「睡眠脳タイプ」</span>を<br>
-    3分で診断します
+    3分でチェックします
   </div>
 
   <div class="spacer-l"></div>
 
   <button class="btn-primary" onclick="showDisclaimer()">
-    診断をはじめる
+    チェックをはじめる
   </button>
 
   <div class="spacer-m"></div>
@@ -1601,12 +1601,12 @@ input[type="range"]::-moz-range-thumb {
   <div style="margin-top:16px; padding:16px 18px; background:rgba(167,139,250,0.06); border:1px solid rgba(167,139,250,0.16); border-radius:var(--radius-sm); line-height:1.75;">
     <div style="font-size:0.82rem; color:var(--accent-purple); font-weight:600; margin-bottom:8px;">🧠 なぜ“あなた”は<span id="bbrainTypeName">この型</span>？</div>
     <div style="font-size:0.8rem; color:var(--text-secondary);">
-      あなたの脳タイプは、B-Brainが脳を分ける<strong style="color:var(--text-primary);">4象限</strong>のひとつ（<span id="bbrainTypeSub" style="color:var(--accent-purple);">—</span>）。B-Brainは脳を「<strong style="color:var(--text-primary);">左脳／右脳</strong>」×「<strong style="color:var(--text-primary);">2次元／3次元</strong>」に分け、無意識の<strong style="color:var(--text-primary);">“考え方のクセ”</strong>を見える化する診断メソッドです。
-      今回の7問はそのお試し版。正式診断（80問）では、眠れない理由だけでなく、ストレスの溜め方・集中の仕方・人との関わり方のクセまで<strong style="color:var(--accent-moon);">数値で</strong>わかります。
+      あなたの脳タイプは、B-Brainが脳を分ける<strong style="color:var(--text-primary);">4象限</strong>のひとつ（<span id="bbrainTypeSub" style="color:var(--accent-purple);">—</span>）。B-Brainは脳を「<strong style="color:var(--text-primary);">左脳／右脳</strong>」×「<strong style="color:var(--text-primary);">2次元／3次元</strong>」に分け、無意識の<strong style="color:var(--text-primary);">“考え方のクセ”</strong>を見える化するメソッドです。
+      今回の7問はそのお試し版。正式版（80問）では、眠れない理由だけでなく、ストレスの溜め方・集中の仕方・人との関わり方のクセまで<strong style="color:var(--accent-moon);">数値で</strong>わかります。
       <span style="color:var(--text-muted);">——「自分の取扱説明書が手に入る」感覚です。</span>
     </div>
     <div style="font-size:0.74rem; color:var(--text-muted); margin-top:10px; padding-top:10px; border-top:1px solid rgba(167,139,250,0.12);">
-      ※ 上の結果は7問の簡易診断に基づく概算値です。<strong style="color:var(--accent-purple);">B-Brain正式診断</strong>（80問）で、より精密な脳タイプ分析が可能になります。
+      ※ 上の結果は7問の簡易チェックに基づく概算値です。<strong style="color:var(--accent-purple);">B-Brain正式診断</strong>（80問）で、より精密な脳タイプ分析が可能になります。
     </div>
   </div>
 
@@ -2558,7 +2558,7 @@ input[type="range"]::-moz-range-thumb {
     </div>
     <div class="modal-actions">
       <button class="btn-primary" onclick="acceptDisclaimer()">
-        了承して診断をはじめる
+        了承してチェックをはじめる
       </button>
       <button class="btn-cancel" onclick="closeDisclaimer()">
         戻る
@@ -4499,7 +4499,7 @@ function finishQuiz() {
       name: 'バランス型',
       sub: '複数の脳タイプが均衡',
       catchcopy: '多面的な思考を持つ、バランスの人',
-      feature: '複数の脳タイプが拮抗しており、状況や環境によって異なるパターンが現れます。これは簡易診断の限界でもあり、より正確な分析にはB-Brain正式診断が必要です。',
+      feature: '複数の脳タイプが拮抗しており、状況や環境によって異なるパターンが現れます。これは簡易チェックの限界でもあり、より正確な分析にはB-Brain正式診断が必要です。',
       program: 'まずは最も影響の大きい環境要因からアプローチします',
       waitMsg: 'あなたの脳タイプをより正確に知るには、B-Brain正式診断が最適です。まずは5日間で体感を得ましょう。'
     };
@@ -4646,7 +4646,7 @@ function renderResult() {
         <div style="font-size:0.9rem; color:var(--text-primary); font-weight:500; margin-bottom:10px;">複数の思考傾向が均衡しています</div>
         <div class="result-feature">
           あなたは状況や環境によって異なる思考パターンが現れるタイプです。
-          これは柔軟性の表れでもありますが、簡易診断では最適なアプローチを1つに絞りにくい傾向があります。
+          これは柔軟性の表れでもありますが、簡易チェックでは最適なアプローチを1つに絞りにくい傾向があります。
         </div>
         <div style="margin-top:14px; padding:10px 14px; background:rgba(167,139,250,0.06); border-radius:var(--radius-sm); font-size:0.82rem; color:var(--accent-purple);">
           🧠 B-Brain正式診断（80問）で、あなたの脳の使い方の全体像が数値で明らかになります。
@@ -5118,7 +5118,7 @@ function showDayCompleted() {
   // Brain-type-specific completion encouragement (D1-05) — mirrors Day3/Day4 Complete
   const encourageMsgs = {
     L3:'あなたの睡眠データの初期分析が完了しました。脳タイプの判定、タイムラインの妨害ポイント特定、環境評価——Day2以降の改善アクションを最適化するベースラインが揃っています。',
-    L2:'7問の診断、タイムライン、環境チェック——今日の手順をすべて完了しました。この記録が5日間のルーティン改善の土台になります。明日も同じ時間帯にこのページを開いてください。',
+    L2:'7問のチェック、タイムライン、環境チェック——今日の手順をすべて完了しました。この記録が5日間のルーティン改善の土台になります。明日も同じ時間帯にこのページを開いてください。',
     R3:'Day1クリア！自分の脳タイプがわかって、タイムラインの「ヤバいポイント」も見えました。でもここはまだ準備段階。明日のDay2から本当の変化が始まります。',
     R2:'今日は初めてのことばかりだったのに、最後まで付き合ってくれてありがとうございます。あなたの睡眠パターンがしっかり記録されました。明日からは、あなたに合ったペースで一緒に改善していきましょう。'
   };
@@ -5224,7 +5224,7 @@ function showDayCompleted() {
         <div class="complete-section-title">SCORE</div>
         <div style="background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius); padding:18px;">
           ${scoreBarsHtml}
-          <div style="font-size:0.7rem; color:var(--text-muted); margin-top:8px;">※ 簡易診断に基づく概算値</div>
+          <div style="font-size:0.7rem; color:var(--text-muted); margin-top:8px;">※ 簡易チェックに基づく概算値</div>
         </div>
       </div>
 
@@ -6191,8 +6191,8 @@ function renderClosingB() {
       <div style="padding:16px 18px; background:rgba(167,139,250,0.06); border:1px solid rgba(167,139,250,0.16); border-radius:var(--radius-sm); line-height:1.75;">
         <div style="font-size:0.82rem; color:var(--accent-purple); font-weight:600; margin-bottom:8px;">🧠 B-Brain って？</div>
         <div style="font-size:0.8rem; color:var(--text-secondary);">
-          人の脳を「<strong style="color:var(--text-primary);">左脳／右脳</strong>」×「<strong style="color:var(--text-primary);">2次元／3次元</strong>」の4タイプに分け、あなたが無意識にやっている<strong style="color:var(--text-primary);">“考え方のクセ”</strong>を見える化する脳診断メソッドです。
-          5日間で使ったのは7問のお試し版。正式診断（80問）では、眠れない理由だけでなく、ストレスの溜め方・集中の仕方・人との関わり方のクセまで<strong style="color:var(--accent-moon);">数値で</strong>わかります。
+          人の脳を「<strong style="color:var(--text-primary);">左脳／右脳</strong>」×「<strong style="color:var(--text-primary);">2次元／3次元</strong>」の4タイプに分け、あなたが無意識にやっている<strong style="color:var(--text-primary);">“考え方のクセ”</strong>を見える化するメソッドです。
+          5日間で使ったのは7問のお試し版。正式版（80問）では、眠れない理由だけでなく、ストレスの溜め方・集中の仕方・人との関わり方のクセまで<strong style="color:var(--accent-moon);">数値で</strong>わかります。
           <span style="color:var(--text-muted);">——「自分の取扱説明書」を手に、残り70%の眠りを設計していきます。</span>
         </div>
       </div>
