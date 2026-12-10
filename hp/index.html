@@ -161,6 +161,25 @@ section,header,footer{z-index:2}
 .type .fB{transform:rotateY(180deg);text-align:center;border-color:var(--gold-soft)}
 .type .fB p{font-size:12.5px;line-height:2;font-family:'Shippori Mincho',serif;letter-spacing:.08em}
 .type .fB em{font-style:normal;font-size:9.5px;color:var(--gold);letter-spacing:.28em}
+.tpick .tcard{font:inherit;color:inherit;cursor:pointer;border:1px solid var(--hair);background:rgba(9,11,22,.4);padding:22px 14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;position:relative;min-height:190px;transition:border-color .3s,background .3s}
+.tpick .tcard::after{content:"";position:absolute;inset:6px;border:1px solid var(--hair2);pointer-events:none}
+.tpick .tcard:hover{border-color:var(--gold-soft)}
+.tpick .tcard.on{border-color:var(--gold);background:rgba(201,168,106,.12)}
+.tpick .tscene{font-family:'Shippori Mincho',serif;font-size:13.5px;line-height:1.9;letter-spacing:.06em}
+.tpick .tname{font-size:11px;color:var(--gold);letter-spacing:.2em}
+.tpick .rnum{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:15px;color:var(--sub);letter-spacing:.2em}
+.tresult{margin:0 auto 30px;max-width:640px;border:1px solid var(--gold-soft);padding:28px 24px;text-align:left}
+.tresult .tr1{font-family:'Shippori Mincho',serif;font-size:17px;margin-bottom:8px}
+.tresult .tr1 b{color:var(--gold);font-weight:500}
+.tresult .tr2{color:var(--sub);font-size:14px;margin-bottom:18px}
+.tlock{border:1px dashed var(--gold-soft);padding:16px 18px;margin-bottom:22px}
+.tlock .tl1{font-size:14px;color:var(--gold);margin-bottom:6px}
+.tlock .tl2{font-size:13.5px;color:var(--sub)}
+.tlock .tl2 b{color:var(--gold);font-weight:500}
+.tbtns{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+.step .soon{font-size:11px;color:var(--ink);background:var(--gold);padding:2px 10px;border-radius:999px;margin-left:10px;letter-spacing:.1em;vertical-align:middle}
+.profile{justify-content:center}
+footer .op a{color:inherit;text-decoration:underline}
 #typeMsg{font-size:13px;color:var(--sub);min-height:1.8em;margin-bottom:38px;letter-spacing:.1em}
 #typeMsg b{color:var(--gold);font-weight:500}
 
@@ -189,6 +208,9 @@ section,header,footer{z-index:2}
 .fact .num{font-family:'Cormorant Garamond',serif;font-size:clamp(58px,9vw,84px);color:var(--ivory);font-weight:400;line-height:1.1}
 .fact .unit{font-family:'Shippori Mincho',serif;font-size:17px;color:var(--gold);letter-spacing:.1em}
 .fact b{display:block;font-family:'Shippori Mincho',serif;font-size:14.5px;font-weight:500;letter-spacing:.14em;margin:12px 0 14px}
+.fact .lnum{font-family:'Cormorant Garamond',serif;font-size:clamp(58px,9vw,84px);color:var(--ivory);font-weight:400;line-height:1.1}
+.fact .ldesc{display:block;color:var(--sub);font-size:13.5px;margin-top:-4px}
+.fact .ldesc b{color:var(--gold);font-weight:500}
 .fact span.desc{color:var(--sub);font-size:13.5px;display:block;border-top:1px solid var(--hair2);padding-top:16px;line-height:2.1}
 
 .voices{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:64px}
@@ -359,16 +381,28 @@ footer small{color:#A8886A;font-size:10.5px;letter-spacing:.2em}
   <div class="inner center rv">
     <div class="stage"><span class="no en">N° 2</span><span class="k">夜半</span><span class="rule"></span><span class="time en">0:00</span></div>
     <h2>眠れないのは、意志の弱さでも<br>寝具のせいでもない。</h2>
-    <p class="lead">原因は「脳の使い方のクセ」。人の眠りには4つの睡眠脳タイプがあります。<br>気になる札を、1枚だけめくれます。</p>
-    <div class="types">
-      <div class="type" data-t="0"><div class="fA"><span class="rnum en">I</span><div class="q">？</div></div><div class="fB"><p>頭の中の会議が、<br>消灯後も終わらない夜。</p><em>続きはチェックで</em></div></div>
-      <div class="type" data-t="1"><div class="fA"><span class="rnum en">II</span><div class="q">？</div></div><div class="fB"><p>「いつもと違う」が、<br>気になって眠れない夜。</p><em>続きはチェックで</em></div></div>
-      <div class="type" data-t="2"><div class="fA"><span class="rnum en">III</span><div class="q">？</div></div><div class="fB"><p>まだ眠りたくない、と<br>夜にエンジンがかかる。</p><em>続きはチェックで</em></div></div>
-      <div class="type" data-t="3"><div class="fA"><span class="rnum en">IV</span><div class="q">？</div></div><div class="fB"><p>今日の会話が、<br>胸の中で繰り返される夜。</p><em>続きはチェックで</em></div></div>
+    <p class="lead">原因は「脳の使い方のクセ」。人の眠りには4つの睡眠脳タイプがあります。<br>昨夜のあなたに、いちばん近い札を選んでください。</p>
+    <div class="types tpick" role="group" aria-label="睡眠脳タイプを選ぶ">
+      <button type="button" class="tcard" data-t="0" aria-pressed="false"><span class="rnum en">I</span><span class="tscene">頭の中の会議が、<br>消灯後も終わらない夜。</span><span class="tname">ストラテジスト型</span></button>
+      <button type="button" class="tcard" data-t="1" aria-pressed="false"><span class="rnum en">II</span><span class="tscene">「いつもと違う」が、<br>気になって眠れない夜。</span><span class="tname">アナリスト型</span></button>
+      <button type="button" class="tcard" data-t="2" aria-pressed="false"><span class="rnum en">III</span><span class="tscene">まだ眠りたくない、と<br>夜にエンジンがかかる。</span><span class="tname">アクティベーター型</span></button>
+      <button type="button" class="tcard" data-t="3" aria-pressed="false"><span class="rnum en">IV</span><span class="tscene">今日の会話が、<br>胸の中で繰り返される夜。</span><span class="tname">ハーモナイザー型</span></button>
     </div>
-    <p id="typeMsg">あなたは、どのタイプでしょうか。</p>
-    <a class="cta cta-tool cta-sync" id="cta-brain" data-cta="brain" href="#">無料セルフチェック</a>
-    <span class="cta-note">登録不要・約3分</span>
+    <div class="tresult" id="tresult" aria-live="polite" hidden>
+      <p class="tr1" id="trName"></p>
+      <p class="tr2" id="trWhy"></p>
+      <div class="tlock">
+        <p class="tl1">このタイプに合う入眠ルーティンは、まだお見せできません。</p>
+        <p class="tl2">あなたの型を7つの質問で<b>確定</b>してから、5 NIGHTS RESETの1日目にお渡しします。合わない方法を続けて、また眠れない夜を増やさないためです。</p>
+      </div>
+      <div class="tbtns">
+        <a class="cta cta-tool cta-sync" id="cta-brain" data-cta="brain" href="#">まず無料チェックで、眠りを妨げている要因を見る</a>
+        <span class="cta-note">登録不要・約3分。結果はそのまま5晩のプログラムに引き継がれます</span>
+        <a class="cta-ghost" data-cta="brain_direct" data-reset href="#">タイプを確定して、今夜から5晩を始める（¥1,980）</a>
+      </div>
+    </div>
+    <p id="typeMsg">選ぶと、あなたのタイプの「眠れない理由」がわかります。</p>
+
   </div>
 </section>
 
@@ -394,8 +428,8 @@ footer small{color:#A8886A;font-size:10.5px;letter-spacing:.2em}
       </div>
       <div class="step">
         <div class="ph full" aria-hidden="true"></div>
-        <div><h3>メンバーシップ<span class="price en">¥1,980〜 / month</span></h3>
-        <p>脳タイプ×蓄積データで、「自分専用の眠り方」を設計していく継続サポート。</p></div>
+        <div><h3>REWIRE BOOK<span class="price en">¥3,980 / month</span><span class="soon">近日公開</span></h3>
+        <p>個別相談で1対1で行っている「あなた専用の眠り方」の設計を、<b style="color:var(--gold);font-weight:500">月 ¥3,980</b>で毎月続けられる形にしました。一般的な睡眠アプリは、記録して終わり。REWIRE BOOKは、あなたの脳タイプと記録から「次に何をするか」まで決め、効いた方法だけを積み上げて、自分専用の快眠レシピに育てます。</p></div>
       </div>
     </div>
   </div>
@@ -413,9 +447,11 @@ footer small{color:#A8886A;font-size:10.5px;letter-spacing:.2em}
         <span class="desc">アプリ内 独占コンサルティング契約のもと、睡眠改善サポートを提供しています。</span>
       </div>
       <div class="fact">
-        <div class="num-row"><span class="num en" data-to="15">0</span><span class="unit">兆円</span></div>
-        <b>日本の睡眠損失（年間）</b>
-        <span class="desc">睡眠不足による経済損失は年間約15兆円にのぼると言われています。眠りは、社会全体の課題です。</span>
+        <div class="num-row"><span class="lnum en" id="lossDays">15</span><span class="unit">日分</span></div>
+        <b>あなたが1年で失っている時間</b>
+        <label class="ldesc" for="lossMin">眠気やだるさで効率が落ちている時間：1日 <b id="lossMinTxt">30</b>分</label>
+        <input id="lossMin" type="range" min="10" max="120" step="10" value="30" style="width:100%;accent-color:#c9a86a;margin:6px 0 4px">
+        <span class="desc">年240日で計算すると、8時間勤務の<b id="lossDays2">15</b>日分。眠りは、毎日の時間そのものです。</span>
       </div>
     </div>
     <!-- 体験者の声：許諾を得た「実際の体験談」が用意でき次第、下のコメントを外して差し替える。
@@ -460,20 +496,18 @@ footer small{color:#A8886A;font-size:10.5px;letter-spacing:.2em}
   <div class="inner rv">
     <div class="stage"><span class="no en">N° 6</span><span class="k">明け方</span><span class="rule"></span><span class="time en">4:30</span></div>
     <div class="profile">
-      <div class="face">PORTRAIT<br>顔写真差し替え</div>
       <div>
         <h3>PSC代表 金沢優治</h3>
-        <p class="role">睡眠改善コンサルタント</p>
-        <p>かつて私自身、眠れない夜を数えながら朝を迎える日々を過ごしていました。眠りが変わると、1日の景色が変わる——その体験を、同じ悩みを持つ方に届けたくてこの仕事をしています。<br><!-- 要：ゆーじさん本人の言葉に差し替え --></p>
+        <p class="role">睡眠・脳コンサルタント／睡眠健康指導士／B-Brain上級インストラクター</p>
+        <p>かつて私自身、眠れない夜を数えながら朝を迎える日々を過ごしていました。眠りが変わると、1日の景色が変わる——その体験を、同じ悩みを持つ方に届けたくてこの仕事をしています。</p><p style="margin-top:10px;font-size:13px">週刊SPA!に睡眠の専門家として掲載／個人のお客様 1,000名以上</p>
       </div>
     </div>
     <div class="consult">
       <div>
         <h4>個別相談<span class="en">PRIVATE SESSION</span></h4>
-        <p>チェック結果と睡眠データをもとに、1対1で「あなた専用の眠り方」を設計します。40分・オンライン。</p>
+        <p>チェック結果と睡眠データをもとに、1対1で「あなた専用の眠り方」を設計します。40分・オンライン。費用は内容に応じてご案内します。</p>
       </div>
       <div class="cright">
-        <span class="cprice en">¥19,800</span>
         <a class="cta-ghost" data-cta="consult" data-consult href="#">詳細を見る</a>
       </div>
     </div>
@@ -487,10 +521,10 @@ footer small{color:#A8886A;font-size:10.5px;letter-spacing:.2em}
     <h2>よくあるご質問</h2>
     <details><summary>まず、何から始めればいいですか？</summary><p>無料セルフチェック（約3分・登録不要）で現在地を可視化するのが最短です。結果に合わせて、5日間プログラム「5 NIGHTS RESET」をご案内します。迷ったら、チェックだけで大丈夫です。</p></details>
     <details><summary>医療機関の受診とはどう違いますか？</summary><p>本サービスはセルフケアを支援するものであり、医療行為ではありません。体調に深刻な不安がある場合は、専門の医療機関へのご相談をおすすめしています。</p></details>
-    <details><summary>途中でやめられますか？</summary><p>5 NIGHTS RESETは買い切りのため追加費用はありません。メンバーシップはいつでも解約いただけます。</p></details>
+    <details><summary>途中でやめられますか？</summary><p>5 NIGHTS RESETは買い切りのため追加費用はありません。REWIRE BOOKはいつでも解約いただけます。</p></details>
     <details><summary>入力したデータはどう扱われますか？</summary><p>睡眠改善サポートの目的以外には使用しません。詳しくは<a href="/privacy.html">プライバシーポリシー</a>をご確認ください。</p></details>
     <details><summary>スマホだけで完結しますか？</summary><p>はい。セルフチェックからプログラムまで、すべてスマートフォンだけでご利用いただけます。</p></details>
-    <details><summary>専門家に直接相談できますか？</summary><p>はい。個別相談（40分 ¥19,800）をご用意しています。<a href="#" data-consult id="link-consult">ご希望の方はこちら</a>。</p></details>
+    <details><summary>専門家に直接相談できますか？</summary><p>はい。個別相談（40分・オンライン）をご用意しています。<a href="#" data-consult id="link-consult">ご希望の方はこちら</a>。</p></details>
   </div>
 </section>
 
@@ -513,11 +547,11 @@ footer small{color:#A8886A;font-size:10.5px;letter-spacing:.2em}
 <footer>
   <p class="fmark en">REWIRE SLEEP LAB</p>
   <nav>
-    <a href="#">法人・健康経営ご担当者様へ</a>
+    <a href="https://psc-sleep.jp/houjin.html">法人・健康経営ご担当者様へ</a>
     <a href="/tokushoho.html">特定商取引法に基づく表記</a>
     <a href="/privacy.html">プライバシーポリシー</a>
   </nav>
-  <p class="op">REWIRE SLEEP LAB は PSC 〜Pleasant Sleep Club〜 が運営するサービスです</p>
+  <p class="op">REWIRE SLEEP LAB は <a href="https://psc-sleep.jp/">PSC 〜Pleasant Sleep Club〜</a> が運営するサービスです（<a href="https://psc-sleep.jp/company.html">運営者情報</a>）</p>
   <small>© 2026 REWIRE SLEEP LAB</small>
 </footer>
 
@@ -550,6 +584,7 @@ function progress(){
 }
 function buildHref(){
   const p = new URLSearchParams();
+  p.set('src', 'hp');
   if(state.q0) p.set('q0', state.q0);
   if(state.syms.length) p.set('sym', state.syms.join(','));
   const href = TOOL_URL + (p.toString() ? '?' + p.toString() : '');
@@ -613,20 +648,32 @@ document.querySelectorAll('.reg').forEach(c=>{
   });
 });
 
-let flipped = false;
-document.querySelectorAll('.type').forEach(t=>{
+const TYPEINFO = [
+  { name:'ストラテジスト型', copy:'思考が止まらず、眠れない脳', why:'布団の中でも情報の整理が続き、「考える状態」から抜けにくい傾向があります。' },
+  { name:'アナリスト型', copy:'「いつもと違う」が気になる脳', why:'細かな出来事を何度も振り返り、いつもの流れの乱れが気になりやすい傾向があります。' },
+  { name:'アクティベーター型', copy:'夜に、エンジンがかかる脳', why:'夜になるほど「まだやりたい」が強くなり、休む合図に気づきにくい傾向があります。' },
+  { name:'ハーモナイザー型', copy:'人の気持ちを、持ち帰る脳', why:'その日のやり取りや相手の反応を、繰り返し思い出しやすい傾向があります。' }
+];
+document.querySelectorAll('.tcard').forEach(t=>{
   t.addEventListener('click', ()=>{
-    const msg = document.getElementById('typeMsg');
-    if(t.classList.contains('flip')) return;
-    if(flipped){
-      msg.innerHTML = 'めくれるのは1枚だけ。<b>残り3タイプはセルフチェックで解放されます。</b>';
-      return;
-    }
-    t.classList.add('flip');
-    flipped = true;
-    msg.innerHTML = 'もし心当たりがあるなら——<b>チェックであなたのタイプが判定できます。</b>';
-    track('type_flip', { type: t.dataset.t });
+    document.querySelectorAll('.tcard').forEach(x=>{ x.classList.remove('on'); x.setAttribute('aria-pressed','false'); });
+    t.classList.add('on'); t.setAttribute('aria-pressed','true');
+    const info = TYPEINFO[+t.dataset.t];
+    document.getElementById('trName').innerHTML = 'あなたは <b>' + info.name + '</b> の傾向——' + info.copy;
+    document.getElementById('trWhy').textContent = info.why;
+    document.getElementById('tresult').hidden = false;
+    document.getElementById('typeMsg').textContent = '';
+    track('type_pick', { type: t.dataset.t });
   });
+});
+
+const lossMin = document.getElementById('lossMin');
+if (lossMin) lossMin.addEventListener('input', ()=>{
+  const m = +lossMin.value, d = m * 240 / 60 / 8;
+  const s = Number.isInteger(d) ? d : d.toFixed(1);
+  document.getElementById('lossMinTxt').textContent = m;
+  document.getElementById('lossDays').textContent = s;
+  document.getElementById('lossDays2').textContent = s;
 });
 
 const io = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('on'); io.unobserve(e.target);} }),{threshold:.15});
