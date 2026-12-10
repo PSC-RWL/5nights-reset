@@ -210,7 +210,7 @@ footer .op a{color:inherit;text-decoration:underline}
 .fact b{display:block;font-family:'Shippori Mincho',serif;font-size:14.5px;font-weight:500;letter-spacing:.14em;margin:12px 0 14px}
 .fact .lnum{font-family:'Cormorant Garamond',serif;font-size:clamp(58px,9vw,84px);color:var(--ivory);font-weight:400;line-height:1.1}
 .fact .ldesc{display:block;color:var(--sub);font-size:13.5px;margin-top:-4px}
-.fact .ldesc b{color:var(--gold);font-weight:500}
+.fact .lv{color:var(--gold);font-weight:500}
 .fact span.desc{color:var(--sub);font-size:13.5px;display:block;border-top:1px solid var(--hair2);padding-top:16px;line-height:2.1}
 
 .voices{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:64px}
@@ -396,8 +396,8 @@ footer small{color:#A8886A;font-size:10.5px;letter-spacing:.2em}
         <p class="tl2">あなたの型を7つの質問で<b>確定</b>してから、5 NIGHTS RESETの1日目にお渡しします。合わない方法を続けて、また眠れない夜を増やさないためです。</p>
       </div>
       <div class="tbtns">
-        <a class="cta cta-tool cta-sync" id="cta-brain" data-cta="brain" href="#">まず無料チェックで、眠りを妨げている要因を見る</a>
-        <span class="cta-note">登録不要・約3分。結果はそのまま5晩のプログラムに引き継がれます</span>
+        <a class="cta cta-tool cta-sync" id="cta-brain" data-cta="brain" href="#">無料チェックを始める（3分）</a>
+        <span class="cta-note">眠りを妨げている要因がわかります。登録不要。<br>結果は、そのまま5晩のプログラムに引き継がれます</span>
         <a class="cta-ghost" data-cta="brain_direct" data-reset href="#">タイプを確定して、今夜から5晩を始める（¥1,980）</a>
       </div>
     </div>
@@ -449,9 +449,9 @@ footer small{color:#A8886A;font-size:10.5px;letter-spacing:.2em}
       <div class="fact">
         <div class="num-row"><span class="lnum en" id="lossDays">15</span><span class="unit">日分</span></div>
         <b>あなたが1年で失っている時間</b>
-        <label class="ldesc" for="lossMin">眠気やだるさで効率が落ちている時間：1日 <b id="lossMinTxt">30</b>分</label>
+        <label class="ldesc" for="lossMin">眠気やだるさで効率が落ちている時間：1日 <span class="lv" id="lossMinTxt">30</span>分</label>
         <input id="lossMin" type="range" min="10" max="120" step="10" value="30" style="width:100%;accent-color:#c9a86a;margin:6px 0 4px">
-        <span class="desc">年240日で計算すると、8時間勤務の<b id="lossDays2">15</b>日分。眠りは、毎日の時間そのものです。</span>
+        <span class="desc">年240日で計算すると、8時間勤務の<span class="lv" id="lossDays2">15</span>日分。眠りは、毎日の時間そのものです。</span>
       </div>
     </div>
     <!-- 体験者の声：許諾を得た「実際の体験談」が用意でき次第、下のコメントを外して差し替える。
